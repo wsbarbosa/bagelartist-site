@@ -40,6 +40,7 @@ address { font-style: normal; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding: 1rem var(--pad); background: var(--paper); }
 .top img { width: 168px; }
+.top .order { min-height: 44px; padding: 0.4rem 1.25rem; }
 .top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .top nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: transparent; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration-color: var(--gold); }
@@ -100,3 +101,5 @@ td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
   .menu section { grid-template-columns: 1fr 2fr; }
   .foot { grid-template-columns: 1fr auto; align-items: center; }
 }
+@media (max-width: 49.99rem) { .top nav { flex-basis: 100%; } }
+@media (min-width: 50rem) { .top nav { margin-left: auto; } .top .order { order: 1; } }

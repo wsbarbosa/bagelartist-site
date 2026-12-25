@@ -65,7 +65,20 @@ test("a customer on a phone reaches the menu, a location and a way to get in tou
   }
   assert.ok(await page.getByRole("link", { name: "Message us on Instagram" }).isVisible());
   await page.getByRole("link", { name: "Bagel Artist home" }).click();
-  await page.getByRole("heading", { level: 1, name: /Fresh bagels/ }).waitFor();
+  await page.getByRole("heading", { level: 1, name: /Freshly Crafted/ }).waitFor();
+});
+
+test("the homepage leads to every action the owner asked for", async () => {
+  const page = await open("");
+  await page.getByRole("link", { name: "Order online" }).click();
+  assert.match(page.url(), /#order$/);
+  assert.equal(await page.getByRole("link", { name: "Call to order" }).getAttribute("href"), "tel:+15066474415");
+  for (const name of ["Our story", "Menu", "Two places to find us", "Order online", "Catering", "Say hello"]) {
+    assert.ok(await page.getByRole("heading", { level: 2, name, exact: true }).isVisible(), name);
+  }
+  assert.equal(await page.getByRole("link", { name: /Get directions/ }).count(), 2);
+  await page.getByRole("link", { name: "Ask about catering" }).click();
+  await page.getByRole("heading", { level: 1, name: "Catering and contact" }).waitFor();
 });
 
 test("both locations show an address, directions and the hours on their Google listings", async () => {

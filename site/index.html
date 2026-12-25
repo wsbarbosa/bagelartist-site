@@ -11,12 +11,14 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <aside class="draft" aria-label="Draft notice">Draft for owner review. Details marked “To confirm” have not been verified.</aside>
   <header class="top">
     <a href="index.html"><img src="img/logo.png" width="560" height="212" alt="Bagel Artist home"></a>
+    <a class="button main order" href="index.html#order">Order</a>
     <nav aria-label="Main">
       <ul>
         <li><a href="menu.html">Menu</a></li>
@@ -25,45 +27,139 @@
       </ul>
     </nav>
   </header>
-  <main id="main" tabindex="-1">
-    <div class="hero">
-      <div>
-        <h1>Fresh bagels, baked on Rothesay Avenue</h1>
-        <p class="lead">Pick up a dozen, grab a toasted sandwich, or find us uptown at the Saint John City Market.</p>
-        <p class="actions"><a class="button main" href="menu.html">See the menu</a> <a class="button" href="locations.html">Find a location</a></p>
+  <main id="main" tabindex="-1" class="home">
+    <section class="front" aria-labelledby="front">
+      <div class="front-text">
+        <h1 id="front">Freshly Crafted. Locally&nbsp;Loved.</h1>
+        <p class="lead">Bagels baked on Rothesay Avenue, and served there and at the Saint John City Market.</p>
+        <p class="actions"><a class="button order" href="#order">Order online</a> <a class="button" href="#menu">See the menu</a></p>
       </div>
-      <img src="img/half-dozen-1200.webp" srcset="img/half-dozen-640.webp 640w, img/half-dozen-1200.webp 1200w" sizes="(min-width: 50rem) 48vw, 100vw" width="1200" height="1200" fetchpriority="high" alt="Stacks of four bagels standing in open brown paper bags">
-    </div>
+      <figure class="easel">
+        <div class="canvas"><img src="img/prime-beef-cutout-727.webp" srcset="img/prime-beef-cutout-560.webp 560w, img/prime-beef-cutout-727.webp 727w" sizes="(min-width: 50rem) 46vw, 90vw" width="727" height="477" fetchpriority="high" alt="Prime Beef Bagel: roast beef, Swiss cheese and arugula on a toasted bagel"></div>
+        <svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M96 0 70 90M304 0l26 90M200 0v78M62 44h276"/></svg>
+        <figcaption><a href="menu.html#sandwiches">Prime Beef Bagel</a></figcaption>
+      </figure>
+    </section>
+    <ul class="strip">
+      <li><strong>Rothesay Avenue</strong> Tuesday to Saturday, 8&nbsp;a.m. to 2&nbsp;p.m.<br>Closed Sunday and Monday</li>
+      <li><strong>City Market</strong> Monday to Friday, 8:30&nbsp;a.m. to 6&nbsp;p.m.<br>Saturday, 8&nbsp;a.m. to 5&nbsp;p.m.</li>
+      <li><strong>Call us</strong> <a href="tel:+15066474415">(506) 647-4415</a></li>
+    </ul>
+
+    <section class="band" aria-labelledby="bagels">
+      <div class="intro">
+        <h2 id="bagels">The bagel is our canvas</h2>
+        <p class="lead">Six classics to start from, plus flavours that rotate through the year. Take one, a half dozen or a dozen.</p>
+      </div>
+      <ul class="flavours" aria-label="Classic bagels">
+        <li>Plain</li>
+        <li>Everything</li>
+        <li>Sesame</li>
+        <li>Poppy seed</li>
+        <li>Cheese</li>
+        <li>Cheese onion</li>
+      </ul>
+      <div class="works">
+        <article class="work">
+          <img src="img/bagged-bagels-1200.webp" srcset="img/bagged-bagels-720.webp 720w, img/bagged-bagels-1200.webp 1200w" sizes="(min-width: 50rem) 55vw, 90vw" width="1200" height="820" loading="lazy" alt="Stacks of four bagels standing in open brown paper bags">
+          <h3>Fresh by the bag</h3>
+          <p>Mix your favourites in one paper bag.</p>
+        </article>
+        <article class="work">
+          <img src="img/dozen-square-1200.webp" srcset="img/dozen-square-640.webp 640w, img/dozen-square-1200.webp 1200w" sizes="(min-width: 50rem) 32vw, 85vw" width="1200" height="1200" loading="lazy" alt="Two sealed bags of six bagels with Bagel Artist labels, beside a plain bagel on checkered paper">
+          <h3>By the dozen</h3>
+          <p>Bagged for the office, the cottage or the freezer.</p>
+        </article>
+      </div>
+    </section>
+
     <div class="checks"></div>
-    <section class="wrap split" aria-labelledby="popular">
-      <img src="img/prime-beef-960.webp" srcset="img/prime-beef-640.webp 640w, img/prime-beef-960.webp 960w" sizes="(min-width: 50rem) 45vw, 90vw" width="960" height="672" loading="lazy" alt="Roast beef, Swiss cheese and arugula on a toasted bagel">
-      <div class="stack">
-        <h2 id="popular">Make it a sandwich</h2>
-        <p>The Prime Beef Bagel comes with roast beef, Swiss, arugula and mustard. There’s also a BLT, a breakfast sandwich and the classic: toasted with cream cheese.</p>
-        <p><a href="menu.html#sandwiches">See all sandwiches</a></p>
+    <section class="story" aria-labelledby="story">
+      <img src="img/plain-bagel-920.webp" srcset="img/plain-bagel-640.webp 640w, img/plain-bagel-920.webp 920w" sizes="(min-width: 50rem) 50vw, 100vw" width="920" height="920" loading="lazy" alt="A golden plain bagel on black and white checkered paper">
+      <div class="story-text">
+        <h2 id="story">Our story</h2>
+        <p class="lead">It began with one market table in 2022, and bagels that sold out by the end of the morning.</p>
+        <p>Then came a bakery of our own on Rothesay Avenue. In June 2026 we opened a second counter inside the Saint John City Market, with bagels carried over from the bakery.</p>
+        <p>We still make our bagels and cream cheese without preservatives or artificial ingredients.</p>
+        <p>Story details: <span class="pending">To confirm</span></p>
       </div>
     </section>
-    <section class="wrap" aria-labelledby="visit">
+
+    <section class="band" id="menu" aria-labelledby="menu-title">
+      <div class="intro">
+        <h2 id="menu-title">Menu</h2>
+        <p class="lead">Choices can change from day to day and between our two locations.</p>
+      </div>
+      <div class="courses">
+        <div>
+          <h3><a href="menu.html#sandwiches">Sandwiches</a></h3>
+          <p>Breakfast Bagel, BLT, Prime Beef, Boss Beef, and the classic: toasted with cream cheese.</p>
+        </div>
+        <div>
+          <h3><a href="menu.html#cream-cheese">Cream cheese</a></h3>
+          <p>Rosemary garlic, sun-dried tomato, and strawberry white chocolate, made in our kitchen.</p>
+        </div>
+        <div>
+          <h3><a href="menu.html#bagels">Bagels</a></h3>
+          <p>The six classics and our rotating flavours. We have made blueberry and garlic.</p>
+        </div>
+        <div>
+          <h3><a href="menu.html#drinks">Coffee and drinks</a></h3>
+          <p>Espresso, lattes, tea, chai and cold brew.</p>
+        </div>
+      </div>
+      <p class="actions"><a class="button main" href="menu.html">See the full menu</a></p>
+    </section>
+
+    <section class="visit" aria-labelledby="visit">
       <h2 id="visit">Two places to find us</h2>
-      <div class="places">
-        <div class="place stack">
+      <div class="shops">
+        <div class="shop stack">
           <h3>Rothesay Avenue</h3>
-          <address>615 Rothesay Avenue, Saint John</address>
-          <p><a href="locations.html#rothesay">Hours and directions<span class="skip"> for Rothesay Avenue</span></a></p>
+          <address>615 Rothesay Avenue, Unit 103</address>
+          <table>
+            <caption class="skip">Rothesay Avenue hours</caption>
+            <tbody>
+              <tr><th scope="row">Tuesday to Saturday</th><td>8 a.m. to 2 p.m.</td></tr>
+              <tr><th scope="row">Sunday and Monday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p><a class="button main" href="https://www.google.com/maps/search/?api=1&amp;query=615+Rothesay+Avenue%2C+Saint+John%2C+NB">Get directions<span class="skip"> to Rothesay Avenue</span></a></p>
         </div>
-        <div class="place stack">
+        <div class="shop stack">
           <h3>Saint John City Market</h3>
-          <address>47 Charlotte Street, Saint John</address>
-          <p><a href="locations.html#city-market">Hours and directions<span class="skip"> for the City Market</span></a></p>
+          <address>47 Charlotte Street, Stall 9</address>
+          <table>
+            <caption class="skip">City Market hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday to Friday</th><td>8:30 a.m. to 6 p.m.</td></tr>
+              <tr><th scope="row">Saturday</th><td>8 a.m. to 5 p.m.</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p><a class="button main" href="https://www.google.com/maps/search/?api=1&amp;query=Saint+John+City+Market%2C+47+Charlotte+Street%2C+Saint+John%2C+NB">Get directions<span class="skip"> to the City Market</span></a></p>
         </div>
       </div>
     </section>
-    <section class="dark" aria-labelledby="catering">
-      <div class="wrap">
-        <h2 id="catering">Feeding a group?</h2>
-        <p class="lead">Ask us about bagels for your office, meeting or event.</p>
-        <p class="actions"><a class="button" href="contact.html">Ask about catering</a></p>
+
+    <section class="asks">
+      <div class="ask paprika" id="order">
+        <h2 id="order-title">Order online</h2>
+        <p class="lead">Order ahead and pick up your bagels when they suit you.</p>
+        <p>Online ordering link: <span class="pending">To confirm</span></p>
+        <p class="actions"><a class="button light" href="tel:+15066474415">Call to order</a></p>
       </div>
+      <div class="ask kraft">
+        <h2 id="catering">Catering</h2>
+        <p class="lead">Bagels and sandwiches for your office, meeting or event. Tell us the date and how many people you’re feeding.</p>
+        <p class="actions"><a class="button main" href="contact.html">Ask about catering</a></p>
+      </div>
+    </section>
+
+    <section class="band talk" aria-labelledby="contact">
+      <h2 id="contact">Say hello</h2>
+      <p class="phone"><a href="tel:+15066474415">(506) 647-4415</a></p>
+      <p class="lead">Or message us on <a href="https://www.instagram.com/bagel.artist">Instagram</a> or <a href="https://www.facebook.com/bagelartist">Facebook</a>.</p>
     </section>
   </main>
   <footer class="foot">

@@ -56,7 +56,7 @@ test("while anything is unconfirmed, every page is a draft hidden from search en
 test("no form, script, payment, rating or staff link", () => {
   for (const [page, text] of Object.entries(html)) {
     assert.doesNotMatch(text, /<(form|input|script|iframe)\b/i, page);
-    assert.doesNotMatch(text, /checkout|order now|order online|google rating|★|open now/i, page);
+    assert.doesNotMatch(text, /checkout|order now|google rating|★|open now/i, page);
     assert.doesNotMatch(text, /timesheet|timeshift|payroll|employee|chatgpt\.site|team portal/i, page);
   }
 });

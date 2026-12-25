@@ -20,7 +20,7 @@ Customers need the menu, the right location and a way to ask about catering, mos
 - The earlier pages stay exactly as they were.
 
 ## Out of scope
-Forms, ordering, payment, accounts, ratings, an investor page, analytics and offline mode. A Team Portal link waits until a portal exists and its address is approved.
+Forms, ordering inside the site (only a link to an outside ordering page), payment, accounts, ratings, an investor page, analytics and offline mode. A Team Portal link waits until a portal exists and its address is approved.
 
 ## Risk level
 Low while local. Medium once published, with a `revisor` review first. High if it ever collects personal data.
