@@ -27,11 +27,17 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <div class="wrap">
-      <h1>We can’t find that page</h1>
-      <p class="lead">It may have moved. Try the menu or our locations.</p>
-      <p class="actions"><a class="button main" href="menu.html">See the menu</a> <a class="button" href="locations.html">Find a location</a></p>
-    </div>
+    <section class="front blank" aria-labelledby="front">
+      <div class="front-text">
+        <h1 id="front">We can’t find that page</h1>
+        <p class="lead">It may have moved. Try the menu or our locations.</p>
+        <p class="actions"><a class="button order" href="menu.html">See the menu</a> <a class="button" href="locations.html">Find a location</a></p>
+      </div>
+      <div class="easel" aria-hidden="true">
+        <div class="canvas"></div>
+        <svg viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M96 0 70 90M304 0l26 90M200 0v78M62 44h276"/></svg>
+      </div>
+    </section>
   </main>
   <footer class="foot">
     <p>Bagel Artist, Saint John, New Brunswick<br>Freshly crafted. Locally loved.</p>

@@ -8,7 +8,7 @@ import { start } from "../scripts/serve.mjs";
 
 const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const preinstalled = "/opt/pw-browsers/chromium";
-const pages = ["index.html", "option-a.html", "menu.html", "locations.html", "contact.html", "404.html"];
+const pages = ["index.html", "menu.html", "locations.html", "contact.html", "404.html"];
 const screens = { small: [320, 640], phone: [390, 844], tablet: [820, 1180], computer: [1440, 900] };
 const storeHours = [
   ["Tuesday to Saturday 8 a.m. to 2 p.m.", "Sunday and Monday Closed"],
@@ -72,31 +72,27 @@ test("a customer on a phone reaches the menu, a location and a way to get in tou
   await page.getByRole("heading", { level: 1, name: /Freshly Crafted/ }).waitFor();
 });
 
-const homes = { "option A": "option-a.html", "option B": "index.html" };
+test("menu, locations, hours, ordering and catering are each one or two taps away", async () => {
+  const page = await open("index.html");
+  const { height } = page.viewportSize();
+  for (const link of ["Order online", "See the menu"]) {
+    const box = await page.getByRole("link", { name: link }).boundingBox();
+    assert.ok(box.y + box.height <= height && box.height >= 44, `${link} must be on the first screen`);
+  }
+  await page.getByRole("link", { name: "Order online" }).click();
+  assert.match(page.url(), /#order$/);
+  assert.equal(await page.getByRole("link", { name: "Call to order" }).getAttribute("href"), "tel:+15066474415");
+  for (const heading of ["Our story", "Menu", "Two places to find us", "Order online", "Catering", "Say hello"]) {
+    assert.ok(await page.getByRole("heading", { level: 2, name: heading, exact: true }).isVisible(), heading);
+  }
+  const rows = await page.locator(".shop tr").allInnerTexts();
+  assert.deepEqual(rows.map((r) => r.replace(/\s+/g, " ").trim()), storeHours.flat());
+  assert.equal(await page.getByRole("link", { name: /Get directions/ }).count(), 2);
+  await page.getByRole("link", { name: "Ask about catering" }).click();
+  await page.getByRole("heading", { level: 1, name: "Catering and contact" }).waitFor();
+});
 
-for (const [name, path] of Object.entries(homes)) {
-  test(`${name}: menu, locations, hours, ordering and catering are each one or two taps away`, async () => {
-    const page = await open(path);
-    const { height } = page.viewportSize();
-    for (const link of ["Order online", "See the menu"]) {
-      const box = await page.getByRole("link", { name: link }).boundingBox();
-      assert.ok(box.y + box.height <= height && box.height >= 44, `${link} must be on the first screen`);
-    }
-    await page.getByRole("link", { name: "Order online" }).click();
-    assert.match(page.url(), /#order$/);
-    assert.equal(await page.getByRole("link", { name: "Call to order" }).getAttribute("href"), "tel:+15066474415");
-    for (const heading of ["Our story", "Menu", "Two places to find us", "Order online", "Catering", "Say hello"]) {
-      assert.ok(await page.getByRole("heading", { level: 2, name: heading, exact: true }).isVisible(), heading);
-    }
-    const rows = await page.locator(".shop tr").allInnerTexts();
-    assert.deepEqual(rows.map((r) => r.replace(/\s+/g, " ").trim()), storeHours.flat());
-    assert.equal(await page.getByRole("link", { name: /Get directions/ }).count(), 2);
-    await page.getByRole("link", { name: "Ask about catering" }).click();
-    await page.getByRole("heading", { level: 1, name: "Catering and contact" }).waitFor();
-  });
-}
-
-test("option B: the bar at the bottom of a phone never covers the end of the page", async () => {
+test("the bar at the bottom of a phone never covers the end of the page", async () => {
   const page = await open("index.html", screens.small);
   await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   const last = await page.locator("footer").boundingBox();
@@ -114,7 +110,7 @@ test("option B: the bar at the bottom of a phone never covers the end of the pag
 
 test("nothing moves for people who ask for less motion", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
-  for (const path of Object.values(homes)) {
+  for (const path of pages) {
     await page.goto(server.url + path);
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0, path);
   }
@@ -144,13 +140,12 @@ test("a wrong address shows the helpful page, and files outside the site stay pr
 });
 
 test("the first visit stays light on a phone", async () => {
-  for (const path of Object.values(homes)) {
+  for (const path of pages) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
     const sizes = [];
     page.on("response", async (r) => sizes.push(r.body().then((b) => b.length)));
     await page.goto(server.url + path, { waitUntil: "networkidle" });
     const total = (await Promise.all(sizes)).reduce((a, b) => a + b, 0);
-    console.log(`${path}: ${Math.round(total / 1000)} KB`);
     assert.ok(total < 400_000, `${path} downloads ${total} bytes`);
   }
 });
