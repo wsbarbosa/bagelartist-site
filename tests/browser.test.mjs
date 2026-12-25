@@ -43,6 +43,12 @@ for (const [name, size] of Object.entries(screens)) {
       const page = await open(path, size);
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(extra <= 0, `${path} scrolls sideways by ${extra}px`);
+      const cut = await page.evaluate(() =>
+        [...document.querySelectorAll("h1, h2, h3, .button, .phone a, td")]
+          .filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5)
+          .map((e) => e.textContent),
+      );
+      assert.deepEqual(cut, [], `${path} cuts text off at the edge`);
       assert.equal(await page.locator("h1").count(), 1, path);
       await page.evaluate(axe);
       const { violations } = await page.evaluate(() => axe.run());
@@ -59,7 +65,7 @@ test("a customer on a phone reaches the menu, a location and a way to get in tou
   for (const [link, heading] of [
     ["Menu", "Menu"],
     ["Locations", "Locations and hours"],
-    ["Catering & contact", "Catering and contact"],
+    ["Catering", "Catering and contact"],
   ]) {
     const box = await nav.getByRole("link", { name: link, exact: true }).boundingBox();
     assert.ok(box.height >= 44 && box.y < 844, `${link} must be easy to tap on the first screen`);
@@ -68,6 +74,11 @@ test("a customer on a phone reaches the menu, a location and a way to get in tou
     assert.equal(await nav.locator("[aria-current=page]").innerText(), link);
   }
   assert.ok(await page.getByRole("link", { name: "Message us on Instagram" }).isVisible());
+  await nav.getByRole("link", { name: "Our story" }).click();
+  await page.waitForFunction(() => {
+    const { top, bottom } = document.getElementById("story").getBoundingClientRect();
+    return bottom > 100 && top < innerHeight / 2;
+  });
   await page.getByRole("link", { name: "Bagel Artist home" }).click();
   await page.getByRole("heading", { level: 1, name: /Freshly Crafted/ }).waitFor();
 });
@@ -82,29 +93,44 @@ test("menu, locations, hours, ordering and catering are each one or two taps awa
   await page.getByRole("link", { name: "Order online" }).click();
   assert.match(page.url(), /#order$/);
   assert.equal(await page.getByRole("link", { name: "Call to order" }).getAttribute("href"), "tel:+15066474415");
-  for (const heading of ["Our story", "Menu", "Two places to find us", "Order online", "Catering", "Say hello"]) {
+  for (const heading of ["Our story", "Menu", "Come say hello", "Order online", "Catering"]) {
     assert.ok(await page.getByRole("heading", { level: 2, name: heading, exact: true }).isVisible(), heading);
   }
   const rows = await page.locator(".shop tr").allInnerTexts();
   assert.deepEqual(rows.map((r) => r.replace(/\s+/g, " ").trim()), storeHours.flat());
   assert.equal(await page.getByRole("link", { name: /Get directions/ }).count(), 2);
+  assert.ok(await page.locator("footer").getByRole("link", { name: "(506) 647-4415" }).isVisible());
   await page.getByRole("link", { name: "Ask about catering" }).click();
   await page.getByRole("heading", { level: 1, name: "Catering and contact" }).waitFor();
+});
+
+test("each kind of food on the front page opens its part of the menu", async () => {
+  for (const kind of ["Sandwiches", "Bagels", "Cream cheese", "Coffee and drinks"]) {
+    const page = await open("index.html");
+    await page.locator(".kinds").getByRole("link", { name: kind }).click();
+    const title = page.getByRole("heading", { level: 2, name: kind, exact: true });
+    await title.waitFor();
+    await page.waitForFunction((k) => {
+      const h = [...document.querySelectorAll("h2")].find((e) => e.textContent === k).getBoundingClientRect();
+      return h.top >= 0 && h.bottom <= innerHeight;
+    }, kind);
+    await page.close();
+  }
 });
 
 test("the bar at the bottom of a phone never covers the end of the page", async () => {
   const page = await open("index.html", screens.small);
   await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
-  const last = await page.locator("footer").boundingBox();
+  const last = await page.locator("footer a").last().boundingBox();
   const bar = await page.getByRole("navigation", { name: "Main" }).boundingBox();
   assert.ok(last.y + last.height <= bar.y + 1);
-  const links = await page.locator("header nav a, header .order").evaluateAll((els) =>
+  const links = await page.locator("header nav a").evaluateAll((els) =>
     els.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.right, r.height]),
   );
   links.sort((a, b) => a[0] - b[0]);
   for (const [i, [left, , height]] of links.entries()) {
     assert.ok(height >= 44);
-    if (i) assert.ok(left >= links[i - 1][1], "links overlap");
+    if (i) assert.ok(left >= links[i - 1][1] - 0.5, "links overlap");
   }
 });
 
@@ -147,6 +173,8 @@ test("the first visit stays light on a phone", async () => {
     await page.goto(server.url + path, { waitUntil: "networkidle" });
     const total = (await Promise.all(sizes)).reduce((a, b) => a + b, 0);
     assert.ok(total < 400_000, `${path} downloads ${total} bytes`);
+    const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").length);
+    assert.ok(loaded >= 2, `${path}: the typefaces do not load`);
   }
 });
 

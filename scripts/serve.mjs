@@ -16,14 +16,14 @@ const types = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-export function start(port = 0, dir = siteDir) {
+export function start(port = 0) {
   const server = createServer(async (req, res) => {
     let status = 200;
     let file;
     try {
       const path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      file = normalize(join(dir, path.endsWith("/") ? `${path}index.html` : path));
-      if (!file.startsWith(dir) || file.endsWith(sep)) throw new Error("outside the site");
+      file = normalize(join(siteDir, path.endsWith("/") ? `${path}index.html` : path));
+      if (!file.startsWith(siteDir) || file.endsWith(sep)) throw new Error("outside the site");
       const body = await readFile(file);
       res.writeHead(status, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
       res.end(body);

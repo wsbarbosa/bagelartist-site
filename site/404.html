@@ -6,42 +6,47 @@
   <title>Page not found | Bagel Artist</title>
   <meta name="description" content="This page could not be found.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#faf6ee">
+  <meta name="theme-color" content="#f5ecd7">
   <link rel="icon" href="icons/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <aside class="draft" aria-label="Draft notice">Draft for owner review. Details marked “To confirm” have not been verified.</aside>
   <header class="top">
-    <a href="index.html"><img src="img/logo.png" width="560" height="212" alt="Bagel Artist home"></a>
-    <a class="button main order" href="index.html#order">Order</a>
+    <a class="logo" href="index.html"><img src="img/logo.png" width="560" height="212" alt="Bagel Artist home"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#story">Our story</a></li>
         <li><a href="locations.html">Locations</a></li>
-        <li><a href="contact.html">Catering &amp; contact</a></li>
+        <li><a href="contact.html">Catering</a></li>
       </ul>
     </nav>
+    <a class="button go" href="index.html#order">Order</a>
   </header>
   <main id="main" tabindex="-1">
-    <section class="front blank" aria-labelledby="front">
-      <div class="front-text">
-        <h1 id="front">We can’t find that page</h1>
+    <section class="hero">
+      <div class="say">
+        <h1 class="long">We can’t find that page</h1>
         <p class="lead">It may have moved. Try the menu or our locations.</p>
-        <p class="actions"><a class="button order" href="menu.html">See the menu</a> <a class="button" href="locations.html">Find a location</a></p>
+        <p class="actions"><a class="button go" href="menu.html">See the menu</a> <a class="button" href="locations.html">Find a location</a></p>
       </div>
-      <div class="easel" aria-hidden="true">
-        <div class="canvas"></div>
-        <svg viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M96 0 70 90M304 0l26 90M200 0v78M62 44h276"/></svg>
+      <div class="plate" aria-hidden="true">
+        <svg class="ring turn" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="r1" d="M200 200m-172 0a172 172 0 1 1 344 0a172 172 0 1 1-344 0"/></defs><text font-size="30" textLength="1070" lengthAdjust="spacing"><textPath href="#r1">Handmade &amp; Happy  ✦  Saint John, New Brunswick  ✦ </textPath></text></svg>
+        <svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="M61 13c27-2 47 18 46 46s-20 49-48 48S12 86 13 58s21-44 48-45Z"/><path d="M61 45c10-1 15 6 14 15s-7 14-15 14-15-7-14-15 6-13 15-14Z"/><path d="m35 38 4 4m18-16 1 6m22 0-3 5m16 17-6 2m-2 22-5-3M60 88v6m-23-13 4-4M24 60h6"/></svg>
+        <p class="hand note">somebody ate this one <svg class="line arrow" viewBox="0 0 120 80" aria-hidden="true"><path d="M6 18c32-16 66-4 62 24-3 18-27 17-25 2 3-19 40-14 66 16m1-22-1 23-22-5"/></svg></p>
       </div>
     </section>
   </main>
-  <footer class="foot">
-    <p>Bagel Artist, Saint John, New Brunswick<br>Freshly crafted. Locally loved.</p>
-    <ul>
+  <footer>
+    <p class="big">Handmade &amp; Happy</p>
+    <p>Bagel Artist, Saint John, New Brunswick</p>
+    <p><a class="tel" href="tel:+15066474415">(506) 647-4415</a></p>
+    <ul class="links">
       <li><a href="https://www.instagram.com/bagel.artist">Instagram</a></li>
       <li><a href="https://www.facebook.com/bagelartist">Facebook</a></li>
     </ul>
