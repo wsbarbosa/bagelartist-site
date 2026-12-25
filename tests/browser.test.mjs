@@ -68,12 +68,17 @@ test("a customer on a phone reaches the menu, a location and a way to get in tou
   await page.getByRole("heading", { level: 1, name: /Fresh bagels/ }).waitFor();
 });
 
-test("both locations show an address, directions and hours marked as unconfirmed", async () => {
+test("both locations show an address, directions and the hours on their Google listings", async () => {
   const page = await open("locations.html");
-  for (const [id, address] of [["rothesay", "615 Rothesay Avenue"], ["city-market", "47 Charlotte Street"]]) {
+  const places = [
+    ["rothesay", "615 Rothesay Avenue, Unit 103", ["Tuesday to Saturday 8 a.m. to 2 p.m.", "Sunday and Monday Closed"]],
+    ["city-market", "47 Charlotte Street, Stall 9", ["Monday to Friday 8:30 a.m. to 6 p.m.", "Saturday 8 a.m. to 5 p.m.", "Sunday Closed"]],
+  ];
+  for (const [id, address, hours] of places) {
     const card = page.locator(`#${id}`);
     assert.match(await card.innerText(), new RegExp(address));
-    assert.match(await card.innerText(), /Hours\s+To confirm/);
+    const rows = await card.locator("tr").allInnerTexts();
+    assert.deepEqual(rows.map((r) => r.replace(/\s+/g, " ").trim()), hours);
     assert.ok(await card.getByRole("link", { name: /Get directions/ }).isVisible());
   }
 });
