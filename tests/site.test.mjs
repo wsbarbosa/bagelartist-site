@@ -39,7 +39,7 @@ test("links to other sites go only to the ones we chose", () => {
 
 test("header and footer are the same on every page", () => {
   const part = (text, tag) =>
-    text.match(new RegExp(`<${tag}[ >][\\s\\S]*?</${tag}>`))[0].replaceAll(' aria-current="page"', "");
+    text.match(new RegExp(`<${tag}[ >][\\s\\S]*?</${tag}>`))[0].replaceAll(' aria-current="page"', "").replaceAll("option-a.html", "index.html");
   for (const tag of ["header", "footer"]) {
     assert.equal(new Set(Object.values(html).map((t) => part(t, tag))).size, 1, `${tag} differs`);
   }

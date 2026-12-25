@@ -1,90 +1,76 @@
-/* Homepage only, until the owner approves this look for the other pages. */
+/* Design system for the two homepage options. Change a value here and both follow.
+   Layout breakpoint: 50rem. Below it is the phone design, above it the computer design. */
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
 :root {
-  --crust: #2b1509;
-  --paprika: #a83e16;
-  --kraft: #cfa873;
+  /* Colours */
+  --espresso: #2b1509;
+  --terracotta: #a83e16;
+  --caramel: #cfa873;
+  --toast: #8a4b16;
+  --rule: 1px solid var(--caramel);
+
+  /* Type */
+  --serif: "Playfair Display", Georgia, serif;
+  --size-title: clamp(2.6rem, 13.5vw, 6.75rem);
+  --size-section: clamp(2.3rem, 7vw, 4.25rem);
+  --size-name: clamp(1.45rem, 3vw, 1.9rem);
+
+  /* Spacing */
+  --space-s: 1rem;
+  --space-m: clamp(2.5rem, 6vw, 4.5rem);
+  --space-l: clamp(4.5rem, 11vw, 9rem);
+
+  /* Buttons, and form fields if the site ever needs them */
+  --control-height: 50px;
+  --control-radius: 3px;
+
+  /* Motion */
+  --quick: 160ms ease-out;
+  --slow: 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-.home h2 { font-size: clamp(2.3rem, 7vw, 4.25rem); line-height: 1.02; letter-spacing: -0.015em; }
-.home h3 { font: 700 clamp(1.45rem, 3vw, 1.9rem)/1.15 "Playfair Display", Georgia, serif; letter-spacing: 0; }
+.home h2 { font-size: var(--size-section); line-height: 1.04; letter-spacing: -0.015em; }
+.home h3 { font: 700 var(--size-name)/1.15 var(--serif); letter-spacing: 0; }
 .home .lead { line-height: 1.55; }
-.button.light { background: var(--paper); border-color: var(--paper); color: var(--crust); }
-.button.light:hover { background: var(--kraft); border-color: var(--kraft); }
+.home .photo { overflow: hidden; }
+.home .photo img { width: 100%; height: 100%; object-fit: cover; }
 
-.button.order { background: var(--paprika); border-color: var(--paprika); color: #fff; }
-.button.order:hover { background: var(--crust); border-color: var(--crust); }
+.button { min-height: var(--control-height); border-radius: var(--control-radius); transition: background-color var(--quick), color var(--quick), transform var(--quick); }
+.button:active { transform: translateY(2px); }
+.button.order { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+.button.order:hover { background: var(--espresso); border-color: var(--espresso); }
+.button.light { background: var(--paper); border-color: var(--paper); color: var(--espresso); }
+.button.light:hover { background: var(--caramel); border-color: var(--caramel); }
+.home a:not(.button) { transition: color var(--quick), text-decoration-color var(--quick); }
 
-/* The logo's easel, holding a real sandwich that is too big for the canvas. */
-.front { display: grid; gap: 3.5rem; padding: 2.5rem var(--pad) 3rem; overflow: clip; }
-.front h1 { font-size: clamp(2.6rem, 13.5vw, 7rem); line-height: 0.98; letter-spacing: -0.02em; }
-.easel { width: min(100%, 36rem); margin-inline: auto; }
-.canvas { position: relative; width: 82%; margin-inline: auto; aspect-ratio: 1.12; display: grid; place-items: center; background: var(--kraft); border: 5px solid var(--ink); }
-.canvas::before { content: ""; position: absolute; left: 50%; top: -1.6rem; width: 2.5rem; height: 2.3rem; translate: -50%; border: 5px solid var(--ink); border-radius: 6px; background: var(--paper); }
-.canvas::after { content: ""; position: absolute; left: 6%; right: 2%; bottom: 13%; height: 11%; border-radius: 50%; background: #b0874f; }
-.canvas img { position: relative; z-index: 1; width: 122%; max-width: none; translate: 0 6%; }
-.easel svg { display: block; width: 82%; height: clamp(3.5rem, 7vw, 6rem); margin-inline: auto; fill: none; stroke: var(--ink); stroke-width: 5; }
-.easel path { vector-effect: non-scaling-stroke; }
-.easel figcaption { text-align: center; font: 700 1.25rem/1.2 "Playfair Display", Georgia, serif; }
-.easel figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
-
-.strip { display: grid; margin: 0 var(--pad); border-block: 1px solid var(--kraft); }
-.strip li { padding: 1rem 0; }
-.strip li + li { border-top: 1px solid var(--kraft); }
+/* Essential facts, straight after the opening. */
+.strip { display: grid; margin: 0 var(--pad); border-block: var(--rule); }
+.strip li { padding: var(--space-s) 0; }
+.strip li + li { border-top: var(--rule); }
 .strip strong { display: block; }
 .strip a { display: inline-flex; align-items: center; min-height: 44px; }
-.story :focus-visible, .paprika :focus-visible { outline-color: var(--paper); }
 
-.band { padding: clamp(4.5rem, 11vw, 9rem) var(--pad); }
-.intro { display: grid; gap: 0 3rem; }
-.flavours { display: flex; flex-wrap: wrap; gap: 0 0.55em; margin: clamp(2.5rem, 6vw, 4.5rem) 0; font: 700 clamp(2rem, 8.2vw, 5.4rem)/1.18 "Playfair Display", Georgia, serif; letter-spacing: -0.02em; color: #8a4b16; }
-.flavours li { border-bottom: 1px solid var(--kraft); }
-
-.works { display: grid; gap: 3rem; }
-.work img { width: 100%; }
-.work h3 { margin-top: 1.25rem; }
-.work p { margin-top: 0.35rem; }
-
-.story { display: grid; background: var(--crust); color: var(--paper); }
-.story img { width: 100%; height: 100%; max-height: 80svh; object-fit: cover; }
-.story-text { padding: clamp(3.5rem, 8vw, 7rem) var(--pad); align-self: center; }
-.story-text p { margin-top: 1.25rem; max-width: 34rem; }
-.story-text .lead { font: 700 clamp(1.35rem, 3vw, 1.9rem)/1.35 "Playfair Display", Georgia, serif; color: #ecc995; }
-
-.courses { display: grid; margin-top: clamp(2.5rem, 6vw, 4.5rem); border-bottom: 1px solid var(--kraft); }
-.courses > div { display: grid; gap: 0.5rem 3rem; padding: 1.75rem 0; border-top: 1px solid var(--kraft); }
-.courses h3 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
-.courses h3 a { display: inline-flex; align-items: center; min-height: 44px; }
-
-.visit { padding: clamp(4.5rem, 11vw, 8rem) var(--pad); background: var(--paper); }
-.shops { display: grid; gap: 3.5rem clamp(3rem, 8vw, 7rem); margin-top: clamp(2.5rem, 6vw, 4rem); }
+.shops { display: grid; gap: 3.5rem clamp(3rem, 8vw, 7rem); margin-top: var(--space-m); }
 .shop { display: flex; flex-direction: column; }
+.shop address { margin: 0.5rem 0 1rem; }
 .shop > p { margin-top: auto; padding-top: 1.5rem; }
 
-.asks { display: grid; }
-.ask { padding: clamp(4rem, 9vw, 7rem) var(--pad); }
-.ask > p:not(.lead, .actions) { margin-top: 1rem; }
-.paprika { background: var(--paprika); color: var(--paper); }
-.kraft { background: var(--kraft); color: var(--crust); }
-
-.talk { text-align: center; }
-.talk .lead { margin-inline: auto; }
-.phone { margin-top: 1.5rem; font: 700 clamp(2rem, 9vw, 5.5rem)/1.1 "Playfair Display", Georgia, serif; font-variant-numeric: lining-nums; white-space: nowrap; }
-.phone a { text-decoration-thickness: 3px; }
-
 @media (min-width: 50rem) {
-  .front { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; padding-block: 4rem 3rem; }
-  .front h1 { font-size: clamp(3.5rem, 7.2vw, 6.75rem); }
-  .front .lead { max-width: 26rem; }
-  .strip { grid-template-columns: 1fr 1.4fr 1fr; }
+  .strip { grid-template-columns: 1fr 1.3fr 0.8fr; }
   .strip li { padding: 1.5rem 1.5rem 1.5rem 0; }
-  .strip li + li { border-top: 0; border-left: 1px solid var(--kraft); padding-left: 1.5rem; }
-  .intro { grid-template-columns: 1.2fr 1fr; align-items: end; }
-  .works { grid-template-columns: 1.463fr 1fr; gap: 2rem; }
-  .story { grid-template-columns: 1fr 1fr; }
-  .story-text { padding-left: clamp(3rem, 6vw, 6rem); }
-  .courses > div { grid-template-columns: 1fr 1fr; align-items: baseline; }
-  .shops, .asks { grid-template-columns: 1fr 1fr; }
-  .paprika { padding-right: clamp(3rem, 6vw, 6rem); }
-  .kraft { padding-left: clamp(3rem, 6vw, 6rem); }
+  .strip li + li { border-top: 0; border-left: var(--rule); padding-left: 1.5rem; }
+  .shops { grid-template-columns: 1fr 1fr; }
 }
+
+/* Motion follows the scroll and never hides anything. Browsers without it show the page at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .home .photo img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .home h2 { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes settle { from { transform: scale(1.08); } }
+@keyframes rise { from { transform: translateY(1.5rem); } }

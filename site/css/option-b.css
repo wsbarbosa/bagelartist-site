@@ -1,0 +1,76 @@
+/* Option B, Contemporary Artisan Premium: bold type, the logo's easel, thumb-reach navigation. */
+.front { display: grid; gap: 3.5rem; padding: 2.25rem var(--pad) 2.5rem; overflow: clip; }
+.front h1 { font-size: var(--size-title); line-height: 0.98; letter-spacing: -0.02em; }
+
+/* The logo's easel, holding a real sandwich that is too big for the canvas. */
+.easel { width: min(100%, 36rem); margin-inline: auto; }
+.canvas { position: relative; width: 82%; margin-inline: auto; aspect-ratio: 1.12; display: grid; place-items: center; background: var(--caramel); border: 5px solid var(--ink); }
+.canvas::before { content: ""; position: absolute; left: 50%; top: -1.6rem; width: 2.5rem; height: 2.3rem; translate: -50%; border: 5px solid var(--ink); border-radius: 6px; background: var(--paper); }
+.canvas img { position: relative; width: 122%; max-width: none; translate: 0 6%; transition: scale var(--slow); }
+.easel:hover img { scale: 1.03; }
+.easel svg { display: block; width: 82%; height: clamp(3.5rem, 7vw, 6rem); margin-inline: auto; fill: none; stroke: var(--ink); stroke-width: 5; }
+.easel path { vector-effect: non-scaling-stroke; }
+.easel figcaption { text-align: center; font: 700 1.25rem/1.2 var(--serif); }
+.easel figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.band { padding: var(--space-l) var(--pad); }
+.intro { display: grid; gap: 0 3rem; }
+.flavours { display: flex; flex-wrap: wrap; gap: 0 0.55em; margin: var(--space-m) 0; font: 700 clamp(2rem, 8.2vw, 5.4rem)/1.18 var(--serif); letter-spacing: -0.02em; color: var(--toast); }
+.works { display: grid; gap: 3rem; }
+.work h3 { margin-top: 1.25rem; }
+.work p { margin-top: 0.35rem; }
+
+#menu { padding-top: 0; }
+.courses { display: grid; margin-top: var(--space-m); border-bottom: var(--rule); }
+.courses > div { display: grid; gap: 0.5rem 3rem; padding: 1.75rem 0; border-top: var(--rule); }
+.courses h3 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+.courses h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.visit { padding: var(--space-l) var(--pad); background: var(--paper); }
+
+.asks { display: grid; }
+.ask { padding: var(--space-l) var(--pad); }
+.ask > p:not(.lead, .actions) { margin-top: 1rem; }
+.paprika { background: var(--terracotta); color: var(--paper); }
+.paprika :focus-visible { outline-color: var(--paper); }
+.kraft { background: var(--caramel); color: var(--espresso); }
+
+.story { display: grid; background: var(--espresso); color: var(--paper); }
+.story-text { padding: clamp(3.5rem, 8vw, 7rem) var(--pad); align-self: center; }
+.story-text p { margin-top: 1.25rem; max-width: 34rem; }
+.story-text .lead { font: 700 clamp(1.35rem, 3vw, 1.9rem)/1.35 var(--serif); color: #ecc995; }
+
+.talk { text-align: center; }
+.talk .lead { margin-inline: auto; }
+.talk .lead a { display: inline-block; padding: 0.5rem 0; }
+.phone { margin-top: 1.5rem; font: 700 clamp(2rem, 9vw, 5.5rem)/1.1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
+.phone a { text-decoration-thickness: 3px; }
+
+/* On a phone the main links and Order sit at the bottom, within reach of a thumb. */
+@media (max-width: 49.99rem) {
+  :root { --bar: calc(3.75rem + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: calc(var(--bar) + 0.5rem); }
+  body { padding-bottom: var(--bar); }
+  .top { padding-block: 0.6rem; }
+  .top nav, .top .order { position: fixed; bottom: 0; z-index: 2; height: var(--bar); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .top nav { left: 0; right: 0; padding-inline: 0.5rem 5.75rem; background: var(--paper); border-top: var(--rule); }
+  .top nav ul { height: 100%; flex-wrap: nowrap; justify-content: space-around; gap: 0.25rem; }
+  .top nav a { height: 100%; padding-inline: 0.35rem; font-size: 0.875rem; line-height: 1.2; text-align: center; }
+  .top nav li:last-child { max-width: 6.5rem; }
+  .top .order { right: 0; z-index: 3; width: 5.5rem; padding-inline: 0; justify-content: center; border-radius: 0; }
+}
+
+@media (min-width: 50rem) {
+  .front { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; padding-block: 4rem 3rem; }
+  .front h1 { font-size: clamp(3.5rem, 7.2vw, 6.75rem); }
+  .front .lead { max-width: 26rem; }
+  .intro { grid-template-columns: 1.2fr 1fr; align-items: end; }
+  .works { grid-template-columns: 1.463fr 1fr; gap: 2rem; }
+  .story { grid-template-columns: 1fr 1fr; }
+  .story .photo { max-height: 44rem; }
+  .story-text { padding-left: clamp(3rem, 6vw, 6rem); }
+  .courses > div { grid-template-columns: 1fr 1fr; align-items: baseline; }
+  .asks { grid-template-columns: 1fr 1fr; }
+  .paprika { padding-right: clamp(3rem, 6vw, 6rem); }
+  .kraft { padding-left: clamp(3rem, 6vw, 6rem); }
+}
