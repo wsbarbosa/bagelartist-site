@@ -11,13 +11,15 @@ const pages = readdirSync(siteDir).filter((f) => f.endsWith(".html"));
 const html = Object.fromEntries(pages.map((f) => [f, readFileSync(join(siteDir, f), "utf8")]));
 const files = readdirSync(siteDir, { recursive: true }).filter((f) => statSync(join(siteDir, f)).isFile());
 
+const phone = "tel:+15066474415"; // the only number the owner confirmed
+
 test("every local link, anchor and image leads somewhere", () => {
   for (const [page, text] of Object.entries(html)) {
     const refs = [...text.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
     for (const [, set] of text.matchAll(/srcset="([^"]+)"/g)) {
       refs.push(...set.split(",").map((s) => s.trim().split(" ")[0]));
     }
-    for (const ref of refs.filter((r) => !r.startsWith("https://"))) {
+    for (const ref of refs.filter((r) => !r.startsWith("https://") && r !== phone)) {
       assert.doesNotMatch(ref, /^(\/|\w+:)/, `${page}: ${ref} must be relative so any host works`);
       const [file, id] = ref.split("#");
       assert.ok(existsSync(join(siteDir, file || page)), `${page}: ${ref} does not exist`);
