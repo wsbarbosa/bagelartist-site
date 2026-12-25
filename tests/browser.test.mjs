@@ -1,0 +1,106 @@
+// Opens the site in a real browser, as a customer on a phone and on a computer would.
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { chromium } from "playwright-core";
+import { start } from "../scripts/serve.mjs";
+
+const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const preinstalled = "/opt/pw-browsers/chromium";
+const pages = ["index.html", "menu.html", "locations.html", "contact.html", "404.html"];
+const screens = { small: [320, 640], phone: [390, 844], tablet: [820, 1180], computer: [1440, 900] };
+let server;
+let browser;
+
+before(async () => {
+  server = await start();
+  browser = await chromium.launch(
+    existsSync(preinstalled) ? { executablePath: preinstalled } : { channel: "chrome" },
+  );
+});
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+
+async function open(path, [width, height] = screens.phone) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  page.problems = [];
+  page.on("console", (m) => m.type() === "error" && page.problems.push(m.text()));
+  page.on("request", (r) => r.url().startsWith(server.url) || page.problems.push(`outside request: ${r.url()}`));
+  await page.goto(server.url + path);
+  return page;
+}
+
+for (const [name, size] of Object.entries(screens)) {
+  test(`${name}: pages fit, load cleanly and pass the accessibility scan`, async () => {
+    for (const path of pages) {
+      const page = await open(path, size);
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(extra <= 0, `${path} scrolls sideways by ${extra}px`);
+      assert.equal(await page.locator("h1").count(), 1, path);
+      await page.evaluate(axe);
+      const { violations } = await page.evaluate(() => axe.run());
+      assert.deepEqual(violations.map((v) => `${v.id}: ${v.nodes[0].html}`), [], path);
+      assert.deepEqual(page.problems, [], path);
+      await page.close();
+    }
+  });
+}
+
+test("a customer on a phone reaches the menu, a location and a way to get in touch", async () => {
+  const page = await open("");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  for (const [link, heading] of [
+    ["Menu", "Menu"],
+    ["Locations", "Locations and hours"],
+    ["Catering & contact", "Catering and contact"],
+  ]) {
+    const box = await nav.getByRole("link", { name: link, exact: true }).boundingBox();
+    assert.ok(box.height >= 44 && box.y < 844, `${link} must be easy to tap on the first screen`);
+    await nav.getByRole("link", { name: link, exact: true }).click();
+    await page.getByRole("heading", { level: 1, name: heading }).waitFor();
+    assert.equal(await nav.locator("[aria-current=page]").innerText(), link);
+  }
+  assert.ok(await page.getByRole("link", { name: "Message us on Instagram" }).isVisible());
+  await page.getByRole("link", { name: "Bagel Artist home" }).click();
+  await page.getByRole("heading", { level: 1, name: /Fresh bagels/ }).waitFor();
+});
+
+test("both locations show an address, directions and hours marked as unconfirmed", async () => {
+  const page = await open("locations.html");
+  for (const [id, address] of [["rothesay", "615 Rothesay Avenue"], ["city-market", "47 Charlotte Street"]]) {
+    const card = page.locator(`#${id}`);
+    assert.match(await card.innerText(), new RegExp(address));
+    assert.match(await card.innerText(), /Hours\s+To confirm/);
+    assert.ok(await card.getByRole("link", { name: /Get directions/ }).isVisible());
+  }
+});
+
+test("a wrong address shows the helpful page, and files outside the site stay private", async () => {
+  for (const path of ["nope.html", "..%2fpackage.json", "%"]) {
+    const res = await fetch(server.url + path);
+    assert.equal(res.status, 404, path);
+    assert.match(await res.text(), /We can’t find that page/, path);
+  }
+});
+
+test("the first visit stays light on a phone", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  const sizes = [];
+  page.on("response", async (r) => sizes.push(r.body().then((b) => b.length)));
+  await page.goto(server.url, { waitUntil: "networkidle" });
+  const total = (await Promise.all(sizes)).reduce((a, b) => a + b, 0);
+  assert.ok(total < 400_000, `first visit downloads ${total} bytes`);
+});
+
+test("the browser accepts the site as installable", async () => {
+  const page = await open("");
+  const cdp = await page.context().newCDPSession(page);
+  const { errors } = await cdp.send("Page.getAppManifest");
+  assert.deepEqual(errors, []);
+  const { installabilityErrors } = await cdp.send("Page.getInstallabilityErrors");
+  // Private browsing windows, which tests use, never allow installation.
+  assert.deepEqual(installabilityErrors.map((e) => e.errorId).filter((e) => e !== "in-incognito"), []);
+});

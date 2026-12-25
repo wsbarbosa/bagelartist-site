@@ -1,0 +1,17 @@
+{
+  "name": "Bagel Artist",
+  "short_name": "Bagel Artist",
+  "description": "Menu, locations and contact for Bagel Artist in Saint John, New Brunswick.",
+  "lang": "en-CA",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#faf6ee",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

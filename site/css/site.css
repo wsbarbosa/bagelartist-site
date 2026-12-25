@@ -1,0 +1,102 @@
+/* Bagel Artist: colours and type carried over from the 2026 website. */
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bebas Neue"; src: url("../fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --cream: #f5edd8;
+  --paper: #faf6ee;
+  --line: #e0cfa8;
+  --brown: #3d1f0a;
+  --ink: #1a1008;
+  --gold: #6f520c;
+  --gold-light: #c9a84c;
+  --pad: max(clamp(1.25rem, 5vw, 4rem), (100vw - 80rem) / 2);
+  --gap: clamp(3rem, 8vw, 6rem);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--cream); color: var(--brown); font: 1rem/1.6 "Montserrat", system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, table, address, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2 { font-family: "Playfair Display", Georgia, serif; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 5vw, 2.75rem); }
+h3 { font: 400 1.6rem/1.1 "Bebas Neue", Impact, sans-serif; letter-spacing: 0.02em; }
+a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+a:hover { color: var(--gold); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+address { font-style: normal; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; padding: 0.75rem 1rem; background: var(--paper); }
+
+/* Shown only while content is still unconfirmed. */
+.draft { background: var(--ink); color: var(--paper); padding: 0.6rem var(--pad); font-size: 0.875rem; }
+.pending { display: inline-block; padding: 0.1rem 0.5rem; border: 1.5px dashed var(--gold); border-radius: 4px; background: #fff8df; color: var(--brown); font: 600 0.8rem/1.5 "Montserrat", system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding: 1rem var(--pad); background: var(--paper); }
+.top img { width: 168px; }
+.top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.top nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: transparent; }
+.top nav a:hover, .top nav a[aria-current] { text-decoration-color: var(--gold); }
+
+/* The checkered paper the bagels are served on. */
+.checks { height: 32px; background: repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0 / 32px 32px; }
+
+.wrap { padding: var(--gap) var(--pad); }
+.wrap + .wrap { padding-top: 0; }
+.lead { font-size: clamp(1.05rem, 2.5vw, 1.25rem); max-width: 34em; margin-top: 1.25rem; }
+.stack > * + * { margin-top: 1rem; }
+.note { font-size: 0.95rem; max-width: 40em; }
+.lead + .note { margin-top: 1rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0.6rem 1.5rem; border: 2px solid var(--brown); border-radius: 999px; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--brown); color: var(--paper); }
+.button.main { background: var(--brown); color: var(--paper); }
+.button.main:hover { background: var(--ink); }
+
+.hero { display: grid; background: var(--cream); }
+.hero div { padding: clamp(2rem, 6vw, 5rem) var(--pad); align-self: center; }
+.hero img { width: 100%; height: 100%; max-height: 78vh; aspect-ratio: 5 / 4; object-fit: cover; }
+
+.split { display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: center; }
+.places { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.place { padding: clamp(1.25rem, 4vw, 2.25rem); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.place h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+
+.dark { background: var(--ink); color: var(--paper); }
+.dark a:hover { color: var(--gold-light); }
+.dark .button { border-color: var(--gold-light); }
+.dark .button:hover { background: var(--gold-light); color: var(--ink); }
+.dark :focus-visible { outline-color: var(--gold-light); }
+
+.jump { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.5rem; }
+.jump a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+.menu { display: grid; gap: var(--gap); }
+.menu section { display: grid; gap: 1.5rem clamp(2rem, 6vw, 5rem); align-content: start; }
+.items li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.items li:last-child { border-bottom: 1px solid var(--line); }
+.items h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+th, td { padding: 0.6rem 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
+td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.foot { padding: 2.5rem var(--pad); background: var(--paper); display: grid; gap: 1.5rem; font-size: 0.95rem; }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 50rem) {
+  .hero { grid-template-columns: 1.1fr 1fr; }
+  .hero img { aspect-ratio: auto; max-height: 40rem; }
+  .split { grid-template-columns: 1fr 1fr; }
+  .places { grid-template-columns: 1fr 1fr; }
+  .menu section { grid-template-columns: 1fr 2fr; }
+  .foot { grid-template-columns: 1fr auto; align-items: center; }
+}
