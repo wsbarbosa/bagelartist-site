@@ -30,7 +30,7 @@ test("every local link, anchor and image leads somewhere", () => {
 });
 
 test("links to other sites go only to the ones we chose", () => {
-  const allowed = ["www.google.com", "sjcitymarket.ca", "www.instagram.com", "www.facebook.com"];
+  const allowed = ["www.google.com", "sjcitymarket.ca", "www.instagram.com", "www.facebook.com", "www.tiktok.com"];
   for (const [page, text] of Object.entries(html)) {
     for (const [, host] of text.matchAll(/https?:\/\/([^/"]+)/g)) {
       assert.ok(allowed.includes(host), `${page}: unexpected site ${host}`);
@@ -53,9 +53,10 @@ test("until launch, every page is a draft hidden from search engines", () => {
   }
 });
 
-test("no form, script, payment, rating or staff link", () => {
+test("no form, outside script, payment, rating or staff link", () => {
   for (const [page, text] of Object.entries(html)) {
-    assert.doesNotMatch(text, /<(form|input|script|iframe)\b/i, page);
+    assert.doesNotMatch(text, /<(form|input|iframe)\b/i, page);
+    assert.deepEqual(text.match(/<script\b.*/gi), ['<script src="js/site.js" defer></script>'], page);
     assert.doesNotMatch(text, /checkout|order now|google rating|★|open now/i, page);
     assert.doesNotMatch(text, /timesheet|timeshift|payroll|employee|chatgpt\.site|team portal/i, page);
   }
@@ -83,4 +84,27 @@ test("the older published pages are unchanged", () => {
   for (const [f, hash] of Object.entries(baseline)) {
     assert.equal(createHash("sha256").update(readFileSync(join(root, f))).digest("hex"), hash, f);
   }
+});
+
+test("the photography register covers every photo place and every photo file", () => {
+  const register = readFileSync(join(root, "docs/photography-register.md"), "utf8");
+  for (const [page, text] of Object.entries(html)) {
+    for (const [, id] of text.matchAll(/data-asset="([^"]+)"/g)) assert.ok(register.includes(id), `${page}: ${id}`);
+  }
+  for (const f of files.filter((f) => f.startsWith("img/"))) assert.ok(register.includes(f), f);
+});
+
+test("social links go to the profiles the owner gave, on every page", () => {
+  for (const [page, text] of Object.entries(html)) {
+    for (const url of ["https://www.instagram.com/bagel.artist/", "https://www.facebook.com/bagelartist", "https://www.tiktok.com/@bagel.artist"]) {
+      assert.ok(text.split(`"${url}"`).length >= 3, `${page}: ${url} must be in the menu and the footer`);
+    }
+  }
+});
+
+test("milestone labels show seasons and years, never months", () => {
+  const nav = html["journey.html"].match(/<nav class="timeline"[\s\S]*?<\/nav>/)[0];
+  const years = [...html["journey.html"].matchAll(/<li class="chapter[\s\S]*?class="year">([^<]+)/g)].map((m) => m[1]);
+  assert.deepEqual(years, ["Summer 2022", "Fall 2022", "2023", "Fall 2024", "2025", "Summer 2026"]);
+  assert.deepEqual([...nav.matchAll(/<b>([^<]+)/g)].map((m) => m[1]), years);
 });

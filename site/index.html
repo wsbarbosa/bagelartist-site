@@ -12,77 +12,137 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <aside class="draft" aria-label="Draft notice">Draft for owner review. Not open to the public yet.</aside>
   <header class="top">
+    <button class="burger" type="button" commandfor="drawer" command="show-modal" aria-haspopup="dialog" aria-label="Open the site menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button>
     <a class="logo" href="index.html"><img src="img/logo.png" width="560" height="212" alt="Bagel Artist home"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="menu.html">Menu</a></li>
-        <li><a href="index.html#story">Our story</a></li>
         <li><a href="locations.html">Locations</a></li>
-        <li><a href="contact.html">Catering</a></li>
+        <li><a href="index.html#story">Our Story</a></li>
       </ul>
     </nav>
-    <a class="button go" href="index.html#order">Order</a>
+    <details class="order">
+      <summary class="button go">Order</summary>
+      <div class="panel">
+        <p class="name">Pickup and delivery</p>
+        <p>These open our Google pages. Tap “Order online” there to pick a delivery app.</p>
+        <ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bagel+Artist+Rothesay+Avenue&amp;query_place_id=ChIJDRkGqM2zp0wR6LnFkF2nHAE">Rothesay Avenue <span>on Google</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bagel+Artist+City+Market&amp;query_place_id=ChIJqYNsQX6zp0wRoASPci_-3Q4">City Market <span>on Google</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="tel:+15066474415">Call to order <span>(506) 647-4415</span></a></li>
+        </ul>
+        <p class="name">For a group</p>
+        <ul>
+          <li><a href="contact.html">Catering</a></li>
+        </ul>
+      </div>
+    </details>
+    <dialog class="drawer" id="drawer" closedby="any" aria-label="Site menu">
+      <button class="burger" type="button" commandfor="drawer" command="close" aria-label="Close the site menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <div class="slot" data-asset="BA-WEB-NAV-001"><img src="img/photos/drawer.webp" width="800" height="400" loading="lazy" alt=""></div>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="contact.html#contact">Contact</a></li>
+        </ul>
+        <p class="hand">Order</p>
+        <ul class="minor">
+          <li><a href="index.html#order">Pickup and delivery</a></li>
+          <li><a href="contact.html">Catering</a></li>
+        </ul>
+      </nav>
+      <ul class="social">
+        <li><a href="https://www.instagram.com/bagel.artist/" aria-label="Bagel Artist on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0M16.5 7.5v.01"/></svg></a></li>
+        <li><a href="https://www.facebook.com/bagelartist" aria-label="Bagel Artist on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2Z"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@bagel.artist" aria-label="Bagel Artist on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.9v4A10 10 0 0 1 16 10v4.5a6.5 6.5 0 1 1-8-6.3v4.3a2.5 2.5 0 1 0 4 2V3h4.1A6 6 0 0 0 21 7.9Z"/></svg></a></li>
+      </ul>
+    </dialog>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero">
+    <section class="hero scenic">
+      <div class="slot backdrop" data-asset="BA-WEB-HOME-001"><picture><source media="(min-width: 50rem)" srcset="img/photos/home-hero-wide.webp" width="1600" height="900"><img src="img/photos/home-hero-phone.webp" width="960" height="720" fetchpriority="high" alt="A golden plain bagel on black and white checkered paper"></picture></div>
       <div class="say">
         <h1>Freshly Crafted<i>.</i> Locally Loved<i>.</i></h1>
         <p class="lead">Bagels baked on Rothesay Avenue, and served there and at the Saint John City Market.</p>
         <p class="actions"><a class="button go" href="#order">Order online</a> <a class="button" href="menu.html">See the menu</a></p>
       </div>
-      <div class="plate">
-        <svg class="ring turn" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="r1" d="M200 200m-172 0a172 172 0 1 1 344 0a172 172 0 1 1-344 0"/></defs><text font-size="30" textLength="1070" lengthAdjust="spacing"><textPath href="#r1">Handmade &amp; Happy  ✦  Saint John, New Brunswick  ✦ </textPath></text></svg>
-        <img src="img/bagel-620.webp" width="620" height="503" fetchpriority="high" alt="A golden plain bagel">
-        <p class="hand note">baked right here,<br>on Rothesay Avenue <svg class="line arrow" viewBox="0 0 120 80" aria-hidden="true"><path d="M6 18c32-16 66-4 62 24-3 18-27 17-25 2 3-19 40-14 66 16m1-22-1 23-22-5"/></svg></p>
-      </div>
+      <p class="hand note">baked right here,<br>on Rothesay Avenue</p>
     </section>
 
     <section class="kinds wave" aria-labelledby="kinds">
       <h2 id="kinds">What are you hungry for?</h2>
-      <ul>
-        <li><a href="menu.html#sandwiches"><span class="blob"><img src="img/prime-beef-cutout-727.webp" srcset="img/prime-beef-cutout-560.webp 560w, img/prime-beef-cutout-727.webp 727w" sizes="(min-width: 50rem) 18rem, 45vw" width="727" height="477" loading="lazy" alt=""></span><h3>Sandwiches</h3></a></li>
-        <li><a href="menu.html#bagels"><span class="blob"><img src="img/stack-460.webp" width="460" height="656" loading="lazy" alt=""></span><h3>Bagels</h3></a></li>
-        <li><a href="menu.html#cream-cheese"><span class="blob"><svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 62c0-9 18-15 40-15s40 6 40 15-18 15-40 15-40-6-40-15Zm0 0 6 34c2 9 16 13 34 13s32-4 34-13l6-34"/><path d="M34 60c6-9 30-9 35-3s-9 10-15 4"/><path d="m66 52 32-39c5-6 13 0 9 7L80 53"/></svg></span><h3>Cream cheese</h3></a></li>
-        <li><a href="menu.html#drinks"><span class="blob"><svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="M24 48h60l-5 46c-1 8-6 12-13 12H43c-7 0-12-4-13-12Z"/><path d="M83 57c14-3 22 4 20 15S91 89 80 87"/><path d="M41 36c-7-8 6-12 0-22m14 22c-7-8 6-12 0-22m14 22c-7-8 6-12 0-22"/></svg></span><h3>Coffee and drinks</h3></a></li>
-      </ul>
-    </section>
-
-    <section class="goods" aria-labelledby="goods">
-      <h2 id="goods">Good things, by hand</h2>
-      <article class="pop">
-        <img src="img/bagged-bagels-1200.webp" srcset="img/bagged-bagels-720.webp 720w, img/bagged-bagels-1200.webp 1200w" sizes="(min-width: 50rem) 42vw, 90vw" width="1200" height="820" loading="lazy" alt="Stacks of four bagels standing in open brown paper bags">
-        <h3>Fresh by the bag</h3>
-        <p>Plain, everything, sesame, poppy seed, and flavours that rotate through the year.</p>
-      </article>
-      <article class="pop">
-        <img src="img/dozen-square-1200.webp" srcset="img/dozen-square-640.webp 640w, img/dozen-square-1200.webp 1200w" sizes="(min-width: 50rem) 42vw, 90vw" width="1200" height="1200" loading="lazy" alt="Two sealed bags of six bagels with Bagel Artist labels, beside a plain bagel on checkered paper">
-        <h3>By the dozen</h3>
-        <p>Two bags of six, sealed to take home.</p>
-        <p class="hand">one for now, eleven for later</p>
-      </article>
-    </section>
-
-    <section class="menu" aria-labelledby="menu-title">
-      <div class="sheet">
-        <h2 id="menu-title">Menu</h2>
-        <p>The same menu at both locations. Choices can change from day to day.</p>
-        <div class="taste">
-          <div><h3><a href="menu.html#sandwiches">Sandwiches</a></h3><p>Prime Beef, Turkey Club, Smoked Salmon, Brie and Tomato, a vegan bagel with hummus and roasted peppers, and more.</p></div>
-          <div><h3><a href="menu.html#bagels">Bagels</a></h3><p>Plain, everything, sesame, poppy seed, and flavours that rotate through the year. Fresh, or frozen in packages of six.</p></div>
-          <div><h3><a href="menu.html#cream-cheese">Cream cheese</a></h3><p>Eight flavours, from jalapeño and double onion to cookies and cream.</p></div>
-          <div><h3><a href="menu.html#drinks">Coffee and drinks</a></h3><p>Down East Coffee, roasted in New Brunswick. Lattes, tea, London Fogs and iced drinks too.</p></div>
-        </div>
-        <p><a class="button go" href="menu.html">See the full menu</a></p>
+      <p class="lead">The same menu at both locations. Choices can change from day to day.</p>
+      <div class="cards">
+        <details class="card" name="kinds">
+          <summary>
+            <span class="slot blob" data-asset="BA-WEB-SAND-001"><img src="img/photos/card-sandwiches.webp" width="640" height="640" loading="lazy" alt=""></span>
+            <h3>Sandwiches</h3>
+            <svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
+            <span class="tease">Prime Beef, Turkey Club, Smoked Salmon and more</span>
+          </summary>
+          <div class="more">
+            <div class="slot backdrop" data-asset="BA-WEB-SAND-002"><img src="img/photos/module-sandwiches.webp" width="1200" height="675" loading="lazy" alt=""></div>
+            <p>Choose your bagel flavour and your sauce.</p>
+            <ul><li>Prime Beef</li><li>Turkey Club</li><li>Smoked Salmon</li><li>Brie and Tomato</li><li>Roasted Pepper and Hummus Vegan Bagel</li></ul>
+            <p><a class="button go" href="menu.html#sandwiches">See all<span class="skip"> sandwiches</span></a></p>
+          </div>
+        </details>
+        <details class="card" name="kinds">
+          <summary>
+            <span class="slot blob" data-asset="BA-WEB-BAGL-001"><img src="img/photos/card-bagels.webp" width="640" height="640" loading="lazy" alt=""></span>
+            <h3>Bagels</h3>
+            <svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
+            <span class="tease">Plain, everything, sesame, poppy seed and rotating flavours</span>
+          </summary>
+          <div class="more">
+            <div class="slot backdrop" data-asset="BA-WEB-BAGL-002"><img src="img/photos/module-bagels.webp" width="1200" height="675" loading="lazy" alt=""></div>
+            <p>Buy one, a half dozen or a dozen. Frozen come in packages of six.</p>
+            <ul><li>Plain</li><li>Everything</li><li>Sesame</li><li>Poppy seed</li><li>Cheese</li><li>Rotating flavours</li></ul>
+            <p><a class="button go" href="menu.html#bagels">See all<span class="skip"> bagels</span></a></p>
+          </div>
+        </details>
+        <details class="card" name="kinds">
+          <summary>
+            <span class="slot blob" data-asset="BA-WEB-CREM-001" data-note="Photo to come"><img src="img/photos/card-cream-cheese.webp" width="640" height="640" loading="lazy" alt=""></span>
+            <h3>Cream cheese</h3>
+            <svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
+            <span class="tease">Eight flavours, by the container</span>
+          </summary>
+          <div class="more">
+            <div class="slot backdrop" data-asset="BA-WEB-CREM-002" data-note="Photo to come"><img src="img/photos/module-cream-cheese.webp" width="1200" height="675" loading="lazy" alt=""></div>
+            <p>By the container, to take home.</p>
+            <ul><li>Plain</li><li>Rosemary Garlic</li><li>Jalapeño</li><li>Double Onion</li><li>Cookies and Cream</li></ul>
+            <p><a class="button go" href="menu.html#cream-cheese">See all<span class="skip"> cream cheese</span></a></p>
+          </div>
+        </details>
+        <details class="card" name="kinds">
+          <summary>
+            <span class="slot blob" data-asset="BA-WEB-DRNK-001" data-note="Photo to come"><img src="img/photos/card-drinks.webp" width="640" height="640" loading="lazy" alt=""></span>
+            <h3>Coffee and drinks</h3>
+            <svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
+            <span class="tease">Down East Coffee, tea and iced drinks</span>
+          </summary>
+          <div class="more">
+            <div class="slot backdrop" data-asset="BA-WEB-DRNK-002" data-note="Photo to come"><img src="img/photos/module-drinks.webp" width="1200" height="675" loading="lazy" alt=""></div>
+            <p>Down East Coffee, roasted in New Brunswick.</p>
+            <ul><li>Espresso drinks</li><li>Drip coffee and decaf</li><li>Tea, London Fog and hot chocolate</li><li>Iced drinks</li></ul>
+            <p><a class="button go" href="menu.html#drinks">See all<span class="skip"> coffee and drinks</span></a></p>
+          </div>
+        </details>
       </div>
+      <p><a class="button" href="menu.html">See the full menu</a></p>
     </section>
 
     <section class="story" id="story" aria-labelledby="story-title">
-      <figure class="photo pop"><img src="img/angeli-1100.webp" srcset="img/angeli-640.webp 640w, img/angeli-1100.webp 1100w" sizes="(min-width: 50rem) 40vw, 85vw" width="1100" height="1100" loading="lazy" alt="Angeli in a striped apron and red oven mitts, smiling and holding a large baking tray"><figcaption class="hand">Angeli Silva Barbosa</figcaption></figure>
+      <figure class="photo pop" data-asset="BA-WEB-STORY-001"><img src="img/angeli-1100.webp" srcset="img/angeli-640.webp 640w, img/angeli-1100.webp 1100w" sizes="(min-width: 50rem) 40vw, 85vw" width="1100" height="1100" loading="lazy" alt="Angeli in a striped apron and red oven mitts, smiling and holding a large baking tray"><figcaption class="hand">Angeli Silva Barbosa</figcaption></figure>
       <div>
         <h2 id="story-title"><span>A Passion for Bagels.</span> <span>A Heart for Community.</span></h2>
         <p class="hand opener">Meet Angeli, the woman behind Bagel Artist today.</p>
@@ -139,7 +199,7 @@
         <svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="m26 34 6 76 56 2 5-78-9 6-9-8-10 8-10-8-10 8-10-8Z"/><path d="M61 56c11 0 18 7 17 17s-7 17-18 17-17-7-17-18 7-16 18-16Zm0 11c4 0 6 3 6 6s-3 6-7 6-6-3-6-6 3-6 7-6Z"/></svg>
         <h2>Order online</h2>
         <p class="lead">Have your bagels delivered, or order ahead and pick them up.</p>
-        <p>Choose your store, then tap “Order online” on its Google page to pick a delivery app.</p>
+        <p>These buttons open our Google pages. Tap “Order online” there to pick a delivery app.</p>
         <p class="actions"><a class="button go" href="https://www.google.com/maps/search/?api=1&amp;query=Bagel+Artist+Rothesay+Avenue&amp;query_place_id=ChIJDRkGqM2zp0wR6LnFkF2nHAE"><span class="skip">Order from </span>Rothesay Avenue</a> <a class="button go" href="https://www.google.com/maps/search/?api=1&amp;query=Bagel+Artist+City+Market&amp;query_place_id=ChIJqYNsQX6zp0wRoASPci_-3Q4"><span class="skip">Order from </span>City Market</a></p>
         <p>Rather talk to us? <a href="tel:+15066474415">Call to order</a></p>
       </div>
@@ -150,15 +210,34 @@
         <a class="button" href="contact.html">Ask about catering</a>
       </div>
     </section>
+
+    <section class="follow" aria-labelledby="follow">
+      <h2 class="hand" id="follow">See what we’re baking</h2>
+      <ul class="social">
+        <li><a href="https://www.instagram.com/bagel.artist/" aria-label="Bagel Artist on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0M16.5 7.5v.01"/></svg></a></li>
+        <li><a href="https://www.facebook.com/bagelartist" aria-label="Bagel Artist on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2Z"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@bagel.artist" aria-label="Bagel Artist on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.9v4A10 10 0 0 1 16 10v4.5a6.5 6.5 0 1 1-8-6.3v4.3a2.5 2.5 0 1 0 4 2V3h4.1A6 6 0 0 0 21 7.9Z"/></svg></a></li>
+      </ul>
+    </section>
   </main>
   <footer>
     <p class="big">Handmade &amp; Happy</p>
     <p>Bagel Artist, Saint John, New Brunswick</p>
     <p><a class="tel" href="tel:+15066474415">(506) 647-4415</a></p>
-    <ul class="links">
-      <li><a href="https://www.instagram.com/bagel.artist">Instagram</a></li>
-      <li><a href="https://www.facebook.com/bagelartist">Facebook</a></li>
+    <ul class="social">
+      <li><a href="https://www.instagram.com/bagel.artist/" aria-label="Bagel Artist on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0M16.5 7.5v.01"/></svg></a></li>
+      <li><a href="https://www.facebook.com/bagelartist" aria-label="Bagel Artist on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2Z"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/@bagel.artist" aria-label="Bagel Artist on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.9v4A10 10 0 0 1 16 10v4.5a6.5 6.5 0 1 1-8-6.3v4.3a2.5 2.5 0 1 0 4 2V3h4.1A6 6 0 0 0 21 7.9Z"/></svg></a></li>
     </ul>
+    <nav aria-label="Footer">
+      <ul class="links">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="journey.html">Our journey</a></li>
+        <li><a href="contact.html">Catering</a></li>
+        <li><a href="contact.html#contact">Contact</a></li>
+      </ul>
+    </nav>
   </footer>
 </body>
 </html>
