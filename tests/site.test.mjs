@@ -97,7 +97,7 @@ test("the photography register covers every photo place and every photo file", (
 test("social links go to the profiles the owner gave, on every page", () => {
   for (const [page, text] of Object.entries(html)) {
     for (const url of ["https://www.instagram.com/bagel.artist/", "https://www.facebook.com/bagelartist", "https://www.tiktok.com/@bagel.artist"]) {
-      assert.ok(text.split(`"${url}"`).length >= 3, `${page}: ${url} must be in the menu and the footer`);
+      assert.ok(text.match(/<footer>[\s\S]*<\/footer>/)[0].includes(`"${url}"`), `${page}: ${url} must be in the footer`);
     }
   }
 });

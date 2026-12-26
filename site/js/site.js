@@ -1,16 +1,5 @@
 // Small helpers only. Without this file every page, link and expandable card still works.
 
-// Site menu: browsers open it from the button's own attributes; this covers the older ones.
-const drawer = document.getElementById("drawer");
-if (!("command" in HTMLButtonElement.prototype)) {
-  for (const button of document.querySelectorAll('[commandfor="drawer"]')) {
-    button.addEventListener("click", () => (drawer.open ? drawer.close() : drawer.showModal()));
-  }
-}
-drawer.addEventListener("click", (e) => {
-  if (e.target === drawer || e.target.closest("a")) drawer.close();
-});
-
 // Order group: closes when you leave it, press Escape or choose something.
 const order = document.querySelector(".order");
 addEventListener("click", (e) => {

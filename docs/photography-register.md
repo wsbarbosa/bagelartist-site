@@ -20,7 +20,6 @@ Warm natural light from one side, soft shadows, about 5000 K. Surfaces in cream,
 |---|---|---|---|---|---|---|---|---|---|
 | BA-WEB-HOME-001 | `img/photos/home-hero-wide.webp` 1600×900, `img/photos/home-hero-phone.webp` 960×720 | Home, opening | Appetite and first impression | One hero bagel or a small group. Computer: subject in the right half, left 40% calm because it fades to cream behind the headline. Phone: subject centred, lower quarter fades out | 16:9 and 4:3 | Checkered paper or warm wood, side light | Now: the shop's plain bagel. Best: new photography | Interim | A golden plain bagel on black and white checkered paper |
 | BA-WEB-MENU-001 | `img/photos/menu-hero-wide.webp` 1600×900, `img/photos/menu-hero-phone.webp` 960×720 | Menu, opening | Show the food before the list | A sandwich or a spread of real menu items, right half on computer, centred on phone | 16:9 and 4:3 | Shop counter, softly blurred, tidy | Now: the shop's Prime Beef Bagel. Best: new photography | Interim | Prime Beef Bagel: roast beef, Swiss cheese and arugula on a toasted bagel |
-| BA-WEB-NAV-001 | `img/photos/drawer.webp` 800×400 | Slide-out menu, top | Warmth; optional | Close crop of bagels. The lower half fades out | 2:1 | As the home opening | Now: the shop's plain bagel | Interim | Empty (decorative) |
 | BA-WEB-SAND-001 | `img/photos/card-sandwiches.webp` 640×640 | Home and menu, Sandwiches card | Category picture | One sandwich, cutout rules above | 1:1 | Transparent | Now: Prime Beef Bagel. Best: reshoot with the other three | Interim | Empty (the heading names it) |
 | BA-WEB-SAND-002 | `img/photos/module-sandwiches.webp` 1200×675 | Home and menu, Sandwiches when open | Background of the open card | Sandwich centred; top and bottom fade | 16:9 | Shop counter | Now: Prime Beef Bagel | Interim | Empty (decorative) |
 | BA-WEB-BAGL-001 | `img/photos/card-bagels.webp` 640×640 | Home and menu, Bagels card | Category picture | One bagel, or two overlapping flavours | 1:1 | Transparent | Now: plain bagel. Best: reshoot with the other three | Interim | Empty (the heading names it) |
@@ -52,4 +51,5 @@ Warm natural light from one side, soft shadows, about 5000 K. Surfaces in cream,
 - Link preview image for social media and messages, 1200×630, needed only at launch.
 
 ## Retired
-The bagged-bagel and frozen-bagel photos (`bagged-bagels`, `dozen-square`), the stack cut from them, and the line drawings in the food cards. They remain in Git history, commit d22a4f3.
+- BA-WEB-NAV-001, the slide-out menu picture: the owner chose a bar at the bottom of phones instead.
+- The bagged-bagel and frozen-bagel photos (`bagged-bagels`, `dozen-square`), the stack cut from them, and the line drawings in the food cards. They remain in Git history, commit d22a4f3.

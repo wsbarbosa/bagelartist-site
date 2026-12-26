@@ -60,28 +60,24 @@ for (const [name, size] of Object.entries(screens)) {
   });
 }
 
-const menuButton = (page) => page.getByRole("button", { name: "Open the site menu" });
-const drawer = (page) => page.getByRole("dialog", { name: "Site menu" });
-
-test("a customer on a phone reaches every page from the slide-out menu", async () => {
+test("a customer on a phone reaches every page from the bar at the bottom, Order and the footer", async () => {
   const page = await open("");
-  for (const [link, heading, current] of [
-    ["Menu", "Menu", "Menu"],
-    ["Locations", "Locations and hours", "Locations"],
-    ["Catering", "Catering and contact", "Catering"],
-    ["Contact", "Catering and contact", "Catering"],
-  ]) {
-    await menuButton(page).click();
-    const item = drawer(page).getByRole("link", { name: link, exact: true });
-    assert.ok((await item.boundingBox()).height >= 44, `${link} must be easy to tap`);
-    await item.click();
+  const bar = page.getByRole("navigation", { name: "Main" });
+  for (const [link, heading] of [["Menu", "Menu"], ["Locations", "Locations and hours"]]) {
+    const box = await bar.getByRole("link", { name: link, exact: true }).boundingBox();
+    assert.ok(box.height >= 44 && box.y > 700 && box.y + box.height <= 844, `${link} must be in the bar`);
+    await bar.getByRole("link", { name: link, exact: true }).click();
     await page.getByRole("heading", { level: 1, name: heading }).waitFor();
-    assert.equal(await page.locator("#drawer nav [aria-current=page]").textContent(), current);
+    assert.equal(await bar.locator("[aria-current=page]").innerText(), link);
+  }
+  for (const link of ["Catering", "Contact"]) {
+    await page.goto(server.url);
+    await page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: link }).click();
+    await page.getByRole("heading", { level: 1, name: "Catering and contact" }).waitFor();
   }
   assert.ok(await page.getByRole("link", { name: "Message us on Instagram" }).isVisible());
   assert.match(await page.getByRole("link", { name: "Email about catering" }).getAttribute("href"), /^mailto:/);
-  await menuButton(page).click();
-  await drawer(page).getByRole("link", { name: "Our Story" }).click();
+  await bar.getByRole("link", { name: "Our Story" }).click();
   await page.waitForFunction(() => {
     const { top, bottom } = document.getElementById("story").getBoundingClientRect();
     return bottom > 100 && top < innerHeight / 2;
@@ -90,32 +86,24 @@ test("a customer on a phone reaches every page from the slide-out menu", async (
   await page.getByRole("heading", { level: 1, name: /Freshly Crafted/ }).waitFor();
 });
 
-test("the slide-out menu works by keyboard, and closes by Escape, button or a tap outside", async () => {
-  const page = await open("index.html");
-  const closed = () => drawer(page).waitFor({ state: "hidden" });
-  await menuButton(page).focus();
-  await page.keyboard.press("Enter");
-  await drawer(page).waitFor();
-  for (let i = 0; i < 25; i++) {
-    await page.keyboard.press("Tab");
-    assert.ok(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement.closest("#drawer")), "focus must stay in the menu");
+test("the bar at the bottom of a phone covers neither the first buttons nor the end of the page", async () => {
+  for (const size of [screens.small, screens.phone]) {
+    const page = await open("index.html", size);
+    const bar = await page.getByRole("navigation", { name: "Main" }).boundingBox();
+    if (size === screens.phone) {
+      for (const name of ["Order online", "See the menu"]) {
+        const box = await page.getByRole("link", { name, exact: true }).boundingBox();
+        assert.ok(box.y + box.height <= bar.y, `${name} is under the bar`);
+      }
+    }
+    const links = await page.locator(".top > nav a").evaluateAll((els) =>
+      els.map((e) => [e.getBoundingClientRect().left, e.getBoundingClientRect().right, e.scrollWidth - e.clientWidth]));
+    links.forEach(([left, , cut], i) => assert.ok(cut <= 0 && (!i || left >= links[i - 1][1] - 0.5), "links overlap"));
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    const last = await page.locator("footer a").last().boundingBox();
+    assert.ok(last.y + last.height <= bar.y + 1, "the last link is under the bar");
+    await page.close();
   }
-  await page.keyboard.press("Escape");
-  await closed();
-  assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "Open the site menu");
-  await menuButton(page).click();
-  await page.getByRole("button", { name: "Close the site menu" }).click();
-  await closed();
-  await menuButton(page).click();
-  await page.waitForTimeout(400);
-  await page.mouse.click(385, 600);
-  await closed();
-  await menuButton(page).click();
-  assert.equal(await drawer(page).getByRole("link", { name: /^Bagel Artist on/ }).count(), 3);
-  await page.waitForTimeout(400);
-  await page.evaluate(axe);
-  const { violations } = await page.evaluate(() => axe.run());
-  assert.deepEqual(violations.map((v) => `${v.id}: ${v.nodes[0].html}`), []);
 });
 
 test("the Order group holds pickup, delivery and catering, and says which links open Google", async () => {
@@ -142,18 +130,18 @@ test("the Order group holds pickup, delivery and catering, and says which links 
   }
 });
 
-test("computers show three links and Order, and no menu button", async () => {
+test("computers show three links at the top, beside Order", async () => {
   const page = await open("index.html", screens.computer);
   const nav = page.getByRole("navigation", { name: "Main" });
   assert.deepEqual(await nav.getByRole("link").allInnerTexts(), ["Menu", "Locations", "Our Story"]);
-  assert.equal(await menuButton(page).isVisible(), false);
+  assert.ok((await nav.boundingBox()).y < 150);
 });
 
 test("nothing in the header overlaps", async () => {
   for (const size of [[320, 640], [360, 740], [390, 844], [799, 900], [800, 900], [1024, 768]]) {
     const page = await open("index.html", size);
-    const boxes = await page.locator(".top > .burger, .logo img, .top > nav, .order summary").evaluateAll((els) =>
-      els.map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left, r.right]).sort((a, b) => a[0] - b[0]));
+    const boxes = await page.locator(".logo img, .top > nav, .order summary").evaluateAll((els) =>
+      els.map((e) => e.getBoundingClientRect()).filter((r) => r.top < 200).map((r) => [r.left, r.right]).sort((a, b) => a[0] - b[0]));
     boxes.forEach(([left], i) => i && assert.ok(left >= boxes[i - 1][1], `overlap at ${size}`));
     await page.close();
   }
@@ -291,12 +279,13 @@ test("the journey moves by button, timeline, keyboard and swipe, and marks where
   }
 });
 
-test("without JavaScript the menu, the cards and the journey still work", async () => {
+test("without JavaScript the Order group, the cards and the journey still work", async () => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto(server.url + "index.html");
-  await menuButton(page).click();
-  await drawer(page).getByRole("link", { name: "Menu", exact: true }).click();
+  await page.locator(".order summary").click();
+  assert.ok(await page.getByRole("link", { name: "Rothesay Avenue on Google" }).isVisible());
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Menu" }).click();
   await page.getByRole("heading", { level: 1, name: "Menu" }).waitFor();
   await page.locator("#drinks summary").click();
   assert.ok(await page.getByText("London Fog").isVisible());

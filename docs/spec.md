@@ -26,7 +26,7 @@ Forms, ordering inside the site (only a link to an outside ordering page), payme
 Low while local. Medium once published, with a `revisor` review first. High if it ever collects personal data.
 
 ## Stack
-Registry ids: `github`, `github-actions`, `automated-tests` (Node test runner), `accessibility-checks` (axe). Plain HTML and CSS, one small `javascript` file for the menu and the journey marker, and `javascript` for the local server and tests. New, tests only: `playwright-core`. Hosting is not decided here.
+Registry ids: `github`, `github-actions`, `automated-tests` (Node test runner), `accessibility-checks` (axe). Plain HTML and CSS, one small `javascript` file for the Order group and the journey marker, and `javascript` for the local server and tests. New, tests only: `playwright-core`. Hosting is not decided here.
 
 ## Installable app
 Feasible with what is here: a manifest and icons, accepted by Chrome on a local address. iPhone needs a real-device check on an HTTPS address. Offline mode is left out because it can show old hours or prices.
