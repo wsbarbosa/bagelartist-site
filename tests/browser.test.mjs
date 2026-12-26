@@ -155,7 +155,7 @@ test("the journey slides chapter by chapter, by button, link, keyboard and swipe
 test("the story on the front page leads to the journey", async () => {
   const page = await open("index.html");
   await page.getByRole("link", { name: "Discover Our Journey" }).click();
-  await page.getByRole("heading", { level: 1, name: "Discover Our Journey" }).waitFor();
+  await page.getByRole("heading", { level: 1, name: /^Two journeys/ }).waitFor();
 });
 
 test("the bar at the bottom of a phone never covers the end of the page", async () => {
