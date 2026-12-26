@@ -95,6 +95,10 @@ test("menu, locations, hours, ordering and catering are each one or two taps awa
   await page.getByRole("link", { name: "Order online" }).click();
   assert.match(page.url(), /#order$/);
   assert.equal(await page.getByRole("link", { name: "Call to order" }).getAttribute("href"), "tel:+15066474415");
+  for (const [store, id] of [["Rothesay Avenue", "53047687/125464946"], ["City Market", "53047686/126785765"]]) {
+    const href = await page.getByRole("link", { name: `Order from ${store}` }).getAttribute("href");
+    assert.equal(href, `https://www.doordash.com/en-CA/store/bagel-artist-saint-john-${id}/?pickup=true`);
+  }
   for (const heading of ["A Passion for Bagels. A Heart for Community.", "Menu", "Come say hello", "Order online", "Catering"]) {
     assert.ok(await page.getByRole("heading", { level: 2, name: heading, exact: true }).isVisible(), heading);
   }

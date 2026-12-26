@@ -30,7 +30,7 @@ test("every local link, anchor and image leads somewhere", () => {
 });
 
 test("links to other sites go only to the ones we chose", () => {
-  const allowed = ["www.google.com", "sjcitymarket.ca", "www.instagram.com", "www.facebook.com"];
+  const allowed = ["www.google.com", "sjcitymarket.ca", "www.instagram.com", "www.facebook.com", "www.doordash.com"];
   for (const [page, text] of Object.entries(html)) {
     for (const [, host] of text.matchAll(/https?:\/\/([^/"]+)/g)) {
       assert.ok(allowed.includes(host), `${page}: unexpected site ${host}`);
@@ -46,8 +46,7 @@ test("header and footer are the same on every page", () => {
   }
 });
 
-test("while anything is unconfirmed, every page is a draft hidden from search engines", () => {
-  if (!Object.values(html).some((t) => t.includes('class="pending"'))) return;
+test("until launch, every page is a draft hidden from search engines", () => {
   for (const [page, text] of Object.entries(html)) {
     assert.match(text, /<meta name="robots" content="noindex">/, page);
     assert.match(text, /class="draft"/, page);
