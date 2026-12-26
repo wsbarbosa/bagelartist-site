@@ -12,6 +12,7 @@ const html = Object.fromEntries(pages.map((f) => [f, readFileSync(join(siteDir, 
 const files = readdirSync(siteDir, { recursive: true }).filter((f) => statSync(join(siteDir, f)).isFile());
 
 const phone = "tel:+15066474415"; // the only number the owner confirmed
+const email = "mailto:bagelartistsj@gmail.com"; // given by the owner for catering
 
 test("every local link, anchor and image leads somewhere", () => {
   for (const [page, text] of Object.entries(html)) {
@@ -19,7 +20,7 @@ test("every local link, anchor and image leads somewhere", () => {
     for (const [, set] of text.matchAll(/srcset="([^"]+)"/g)) {
       refs.push(...set.split(",").map((s) => s.trim().split(" ")[0]));
     }
-    for (const ref of refs.filter((r) => !r.startsWith("https://") && r !== phone)) {
+    for (const ref of refs.filter((r) => !r.startsWith("https://") && r !== phone && r.split("?")[0] !== email)) {
       assert.doesNotMatch(ref, /^(\/|\w+:)/, `${page}: ${ref} must be relative so any host works`);
       const [file, id] = ref.split("#");
       assert.ok(existsSync(join(siteDir, file || page)), `${page}: ${ref} does not exist`);
@@ -59,6 +60,10 @@ test("no form, script, payment, rating or staff link", () => {
     assert.doesNotMatch(text, /checkout|order now|google rating|★|open now/i, page);
     assert.doesNotMatch(text, /timesheet|timeshift|payroll|employee|chatgpt\.site|team portal/i, page);
   }
+});
+
+test("no page shows a price", () => {
+  for (const [page, text] of Object.entries(html)) assert.doesNotMatch(text, /\$\s*\d|\d\.\d\d\b|prices?\b/i, page);
 });
 
 test("images carry no camera or location data", () => {

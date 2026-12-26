@@ -129,7 +129,17 @@ nav a, .links a, .tel { display: inline-flex; align-items: center; min-height: 4
 .sheet { --r: 14px; padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 6vw, 5rem); background: var(--paper); text-align: center; mask: radial-gradient(var(--r) at 50% var(--r), #000 97%, #0000) calc(-1 * var(--r)) 0 / calc(2 * var(--r)) 100% repeat-x, linear-gradient(#000 0 0) 0 var(--r) / 100% calc(100% - 2 * var(--r)) no-repeat, radial-gradient(var(--r) at 50% calc(100% - var(--r)), #000 97%, #0000) calc(-1 * var(--r)) 0 / calc(2 * var(--r)) 100% repeat-x; }
 .sheet h2 + p { max-width: 30em; margin: 1rem auto 0; }
 .cols { text-align: left; margin: 2.5rem 0; }
-.cols section { break-inside: avoid; padding-bottom: 2.25rem; }
+.cols > section, .group { break-inside: avoid; padding-bottom: 2.25rem; }
+.cols #sandwiches { break-after: column; }
+.group:last-child { padding-bottom: 0; }
+.group h3 { margin-top: 1.25rem; font: 800 1.1rem/1.3 var(--text); letter-spacing: 0; }
+.cols h2 + p { max-width: none; margin: 0.25rem 0 0; }
+.cups { padding-top: 3rem; border-top: 3px solid var(--espresso); }
+.cups > svg { width: 5rem; margin: 0 auto 0.75rem; }
+.cups > h2 { color: var(--terracotta); font-size: clamp(2.1rem, 5vw, 3.4rem); }
+.cups > .hand { margin-top: 0.5rem; }
+.cups .group:last-child { padding-bottom: 2.25rem; }
+.cups .group h3 { margin-top: 0; }
 .taste h3, .cols h2 { padding-bottom: 0.4rem; color: var(--terracotta); font-size: clamp(1.7rem, 3.2vw, 2.2rem); }
 .cols li { padding: 0.45rem 0; border-bottom: 2px dotted var(--caramel); }
 .cols li span:not(.pending) { display: block; font-size: 0.95rem; }
@@ -176,6 +186,8 @@ nav a, .links a, .tel { display: inline-flex; align-items: center; min-height: 4
 .star figcaption { margin-top: 0.75rem; text-align: right; rotate: -3deg; }
 .cols svg { float: right; width: 3.4rem; margin-top: -0.6rem; }
 .phone a { font: 400 clamp(2rem, 5vw, 3.2rem)/1.2 var(--display); white-space: nowrap; }
+.title .mail { margin-top: 0.25rem; }
+.mail a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: var(--t-lead); overflow-wrap: anywhere; }
 .aside { margin-top: 1.25rem; font-size: 0.95rem; }
 .tell { display: grid; gap: 2.5rem 5rem; align-items: center; padding: var(--space) var(--pad); background: var(--caramel); }
 .tell svg { width: 7rem; margin-bottom: 1rem; }

@@ -74,6 +74,7 @@ test("a customer on a phone reaches the menu, a location and a way to get in tou
     assert.equal(await nav.locator("[aria-current=page]").innerText(), link);
   }
   assert.ok(await page.getByRole("link", { name: "Message us on Instagram" }).isVisible());
+  assert.match(await page.getByRole("link", { name: "Email about catering" }).getAttribute("href"), /^mailto:/);
   await nav.getByRole("link", { name: "Our story" }).click();
   await page.waitForFunction(() => {
     const { top, bottom } = document.getElementById("story").getBoundingClientRect();

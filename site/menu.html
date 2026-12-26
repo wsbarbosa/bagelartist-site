@@ -33,7 +33,6 @@
       <div>
         <h1>Menu</h1>
         <p class="lead">Choices can change from day to day and between our two locations.</p>
-        <p>Current prices: <span class="pending">To confirm</span></p>
         <nav aria-label="Menu sections">
           <ul class="jump">
             <li><a href="#sandwiches">Sandwiches</a></li>
@@ -52,54 +51,146 @@
           <section id="sandwiches" aria-labelledby="sandwiches-title">
             <svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 46c0-19 20-29 47-29s47 10 47 29c0 9-20 15-47 15S12 55 12 46Z"/><path d="M45 38c3-6 26-7 29 0s-27 9-29 0Z"/><path d="M12 70c8-9 13 7 21 0s13 7 21 0 13 7 21 0 13 7 21 0 8 3 12 0M20 82h80M19 90h82c1 12-7 18-17 18H36c-10 0-18-6-17-18Z"/><path d="m27 40 5 3m-1 7 5-2m50-9-5 3m4 8-5-2M56 53l5 1"/></svg>
             <h2 class="name" id="sandwiches-title">Sandwiches</h2>
-            <ul>
-            <li><strong>Prime Beef Bagel</strong> <span>Roast beef, Swiss, arugula and mustard</span></li>
-            <li><strong>Boss Beef Bagel</strong> <span>Roast beef, cheddar, lettuce, tomato and mayo on an everything bagel</span></li>
-            <li><strong>BLT</strong> <span>Bacon, lettuce and tomato</span></li>
-            <li><strong>Breakfast Bagel</strong></li>
-            <li><strong>Toasted Cream Cheese</strong> <span>A toasted bagel with cream cheese</span></li>
-            <li><strong>Turkey Club</strong> <span class="pending">To confirm</span></li>
-            <li><strong>Smoked Salmon</strong> <span class="pending">To confirm</span></li>
-            <li><strong>Ham and Cheese</strong> <span class="pending">To confirm</span></li>
-            <li><strong>Brie and Tomato</strong> <span class="pending">To confirm</span></li>
-            <li><strong>Toscana</strong> <span class="pending">To confirm</span></li>
-            </ul>
-          </section>
-          <section id="drinks" aria-labelledby="drinks-title">
-            <svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="M24 48h60l-5 46c-1 8-6 12-13 12H43c-7 0-12-4-13-12Z"/><path d="M83 57c14-3 22 4 20 15S91 89 80 87"/><path d="M41 36c-7-8 6-12 0-22m14 22c-7-8 6-12 0-22m14 22c-7-8 6-12 0-22"/></svg>
-            <h2 class="name" id="drinks-title">Coffee and drinks</h2>
-            <ul>
-            <li><strong>Espresso and lattes</strong></li>
-            <li><strong>Tea and chai</strong></li>
-            <li><strong>Cold brew</strong></li>
-            <li><strong>Juice, pop and water</strong> <span class="pending">To confirm</span></li>
-            </ul>
+            <p>Choose your bagel flavour, and your sauce: butter, traditional mayo or spicy mayo.</p>
+            <div class="group">
+              <h3>Vegetarian and vegan</h3>
+              <ul>
+                <li><strong>Roasted Pepper and Hummus Vegan Bagel</strong> <span>Hummus, roasted peppers, pickles, red onions, arugula</span></li>
+                <li><strong>Brie and Tomato</strong> <span>Brie, tomato, arugula, mustard</span></li>
+                <li><strong>PB&amp;J</strong> <span>Peanut butter and jam</span></li>
+                <li><strong>Toasted with Butter</strong></li>
+                <li><strong>Toasted with Cream Cheese</strong></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Poultry and eggs</h3>
+              <ul>
+                <li><strong>Roasted Pepper and Chicken Bagel</strong> <span>Garlic and herb cream cheese, chicken, roasted peppers, lettuce</span></li>
+                <li><strong>Breakfast Bagel</strong> <span>Egg, cheddar cheese, bacon</span></li>
+                <li><strong>Turkey Club</strong> <span>Turkey, cheddar cheese, lettuce, tomato</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Beef and pork</h3>
+              <ul>
+                <li><strong>Prime Beef</strong> <span>Roast beef, Swiss cheese, tomato, arugula, mustard</span></li>
+                <li><strong>Boss Beef</strong> <span>Roast beef, cheddar cheese, lettuce, tomato</span></li>
+                <li><strong>Ham and Cheese</strong> <span>Ham, cheddar cheese</span></li>
+                <li><strong>BLT</strong> <span>Bacon, lettuce, tomato</span></li>
+                <li><strong>Toscana Bagel</strong> <span>Plain cream cheese, pesto, sun-dried tomato, arugula, prosciutto</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Seafood</h3>
+              <ul>
+                <li><strong>Smoked Salmon</strong> <span>Plain cream cheese, red onions, capers</span></li>
+              </ul>
+            </div>
           </section>
           <section id="bagels" aria-labelledby="bagels-title">
             <svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="M61 13c27-2 47 18 46 46s-20 49-48 48S12 86 13 58s21-44 48-45Z"/><path d="M61 45c10-1 15 6 14 15s-7 14-15 14-15-7-14-15 6-13 15-14Z"/><path d="m35 38 4 4m18-16 1 6m22 0-3 5m16 17-6 2m-2 22-5-3M60 88v6m-23-13 4-4M24 60h6"/></svg>
             <h2 class="name" id="bagels-title">Bagels</h2>
-            <ul>
-            <li><strong>Plain</strong></li>
-            <li><strong>Everything</strong></li>
-            <li><strong>Sesame</strong></li>
-            <li><strong>Poppy seed</strong></li>
-            <li><strong>Cheese</strong></li>
-            <li><strong>Cheese onion</strong></li>
-            <li><strong>Rotating flavours</strong> <span>Blueberry and garlic are two we have made</span></li>
-            </ul>
+            <div class="group">
+              <h3>Fresh</h3>
+              <p>Buy one, a half dozen or a dozen.</p>
+              <ul>
+                <li><strong>Plain</strong></li>
+                <li><strong>Everything</strong></li>
+                <li><strong>Sesame</strong></li>
+                <li><strong>Poppy seed</strong></li>
+                <li><strong>Cheese</strong> <span class="pending">To confirm</span></li>
+                <li><strong>Cheese onion</strong> <span class="pending">To confirm</span></li>
+                <li><strong>Rotating flavours</strong> <span>Blueberry and garlic are two we have made</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Frozen</h3>
+              <p>In packages of six.</p>
+              <ul>
+                <li><strong>Plain</strong></li>
+                <li><strong>Everything</strong></li>
+                <li><strong>Sesame</strong></li>
+                <li><strong>Poppy seed</strong></li>
+              </ul>
+            </div>
           </section>
           <section id="cream-cheese" aria-labelledby="cream-cheese-title">
             <svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 62c0-9 18-15 40-15s40 6 40 15-18 15-40 15-40-6-40-15Zm0 0 6 34c2 9 16 13 34 13s32-4 34-13l6-34"/><path d="M34 60c6-9 30-9 35-3s-9 10-15 4"/><path d="m66 52 32-39c5-6 13 0 9 7L80 53"/></svg>
             <h2 class="name" id="cream-cheese-title">Cream cheese</h2>
+            <p>By the container, to take home.</p>
             <ul>
-            <li><strong>Rosemary Garlic</strong></li>
-            <li><strong>Sun-Dried Tomato</strong></li>
-            <li><strong>Strawberry White Chocolate</strong></li>
-            <li><strong>Jalapeño</strong> <span class="pending">To confirm</span></li>
-            <li><strong>Cranberry</strong> <span class="pending">To confirm</span></li>
+              <li><strong>Plain</strong></li>
+              <li><strong>Rosemary Garlic</strong></li>
+              <li><strong>Jalapeño</strong></li>
+              <li><strong>Double Onion</strong></li>
+              <li><strong>Sun-Dried Tomato and Basil</strong></li>
+              <li><strong>Cookies and Cream</strong></li>
+              <li><strong>Strawberry and White Chocolate</strong></li>
+              <li><strong>Cranberry</strong></li>
             </ul>
           </section>
         </div>
+        <section class="cups" id="drinks" aria-labelledby="drinks-title">
+          <svg class="line" viewBox="0 0 120 120" aria-hidden="true"><path d="M24 48h60l-5 46c-1 8-6 12-13 12H43c-7 0-12-4-13-12Z"/><path d="M83 57c14-3 22 4 20 15S91 89 80 87"/><path d="M41 36c-7-8 6-12 0-22m14 22c-7-8 6-12 0-22m14 22c-7-8 6-12 0-22"/></svg>
+          <h2 class="name" id="drinks-title">Coffee and drinks</h2>
+          <p class="hand">proudly serving Down East Coffee, roasted in New Brunswick</p>
+          <div class="cols">
+            <div class="group">
+              <h3>Espresso drinks</h3>
+              <p>Hot, 12 oz</p>
+              <ul>
+                <li><strong>Espresso</strong></li>
+                <li><strong>Cappuccino</strong></li>
+                <li><strong>Latte</strong></li>
+                <li><strong>Americano</strong></li>
+                <li><strong>Mochaccino</strong></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Decaf</h3>
+              <p>Hot, 12 oz. Jitterfree Decaf, Swiss Water Process.</p>
+              <ul>
+                <li><strong>Decaf Latte</strong></li>
+                <li><strong>Decaf Cappuccino</strong></li>
+                <li><strong>Decaf Americano</strong></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Drip coffee</h3>
+              <p>Hot, 12 oz</p>
+              <ul>
+                <li><strong>Colombia</strong> <span>Smooth, balanced and full of flavour. 100% Colombian.</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Other hot drinks</h3>
+              <p>12 oz</p>
+              <ul>
+                <li><strong>Hot Chocolate</strong></li>
+                <li><strong>Tea (assorted)</strong></li>
+                <li><strong>London Fog</strong> <span>Earl Grey tea latte</span></li>
+                <li><strong>Chai Latte</strong></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Iced drinks</h3>
+              <p>16 oz</p>
+              <ul>
+                <li><strong>Iced Latte</strong></li>
+                <li><strong>Iced Americano</strong></li>
+                <li><strong>Iced Mochaccino</strong></li>
+                <li><strong>Iced Chai Latte</strong></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Make it yours</h3>
+              <ul>
+                <li><strong>Milk</strong> <span>Regular, oat or almond</span></li>
+                <li><strong>Syrups</strong> <span>Caramel, hazelnut, vanilla or sugar-free vanilla</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
         <p class="hand">Have an allergy? Please ask our staff before you order.</p>
       </div>
     </div>
