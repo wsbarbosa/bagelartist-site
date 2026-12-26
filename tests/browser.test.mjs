@@ -8,7 +8,7 @@ import { start } from "../scripts/serve.mjs";
 
 const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const preinstalled = "/opt/pw-browsers/chromium";
-const pages = ["index.html", "menu.html", "locations.html", "contact.html", "404.html"];
+const pages = ["index.html", "menu.html", "locations.html", "contact.html", "journey.html", "404.html"];
 const screens = { small: [320, 640], phone: [390, 844], tablet: [820, 1180], computer: [1440, 900] };
 const storeHours = [
   ["Tuesday to Saturday 8 a.m. to 2 p.m.", "Sunday and Monday Closed"],
@@ -45,6 +45,7 @@ for (const [name, size] of Object.entries(screens)) {
       assert.ok(extra <= 0, `${path} scrolls sideways by ${extra}px`);
       const cut = await page.evaluate(() =>
         [...document.querySelectorAll("h1, h2, h3, .button, .phone a, td")]
+          .filter((e) => !e.closest(".chapter:not(:first-child)")) // later chapters wait off screen
           .filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5)
           .map((e) => e.textContent),
       );
@@ -94,7 +95,7 @@ test("menu, locations, hours, ordering and catering are each one or two taps awa
   await page.getByRole("link", { name: "Order online" }).click();
   assert.match(page.url(), /#order$/);
   assert.equal(await page.getByRole("link", { name: "Call to order" }).getAttribute("href"), "tel:+15066474415");
-  for (const heading of ["Our story", "Menu", "Come say hello", "Order online", "Catering"]) {
+  for (const heading of ["A Passion for Bagels. A Heart for Community.", "Menu", "Come say hello", "Order online", "Catering"]) {
     assert.ok(await page.getByRole("heading", { level: 2, name: heading, exact: true }).isVisible(), heading);
   }
   const rows = await page.locator(".shop tr").allInnerTexts();
@@ -117,6 +118,44 @@ test("each kind of food on the front page opens its part of the menu", async () 
     }, kind);
     await page.close();
   }
+});
+
+test("the journey slides chapter by chapter, by button, link, keyboard and swipe", async () => {
+  for (const size of [screens.small, screens.phone, screens.computer]) {
+    const page = await open("journey.html", size);
+    const chapters = page.locator(".chapter");
+    const total = await chapters.count();
+    const showing = (n) =>
+      page.waitForFunction((i) => {
+        const box = document.querySelectorAll(".chapter")[i].getBoundingClientRect();
+        return Math.abs(box.left) < 2 && box.top < innerHeight / 2 && box.bottom > innerHeight / 3;
+      }, n);
+    for (let n = 1; n < total; n++) {
+      await chapters.nth(n - 1).locator(".go").click();
+      await showing(n);
+      const wide = await chapters.nth(n).evaluate((c) =>
+        [...c.querySelectorAll("h2, p, .button")].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5).length,
+      );
+      assert.equal(wide, 0, `chapter ${n + 1} is cut off at ${size}`);
+    }
+    await chapters.nth(total - 1).getByRole("link", { name: /^Back to/ }).click();
+    await showing(total - 2);
+    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: "Start" }).click();
+    await showing(0);
+    await page.locator(".slides").focus();
+    await page.keyboard.press("ArrowRight");
+    await showing(1);
+    await page.mouse.move(size[0] / 2, size[1] / 2);
+    await page.mouse.wheel(size[0] * 0.6, 0);
+    await showing(2);
+    await page.close();
+  }
+});
+
+test("the story on the front page leads to the journey", async () => {
+  const page = await open("index.html");
+  await page.getByRole("link", { name: "Discover Our Journey" }).click();
+  await page.getByRole("heading", { level: 1, name: "Discover Our Journey" }).waitFor();
 });
 
 test("the bar at the bottom of a phone never covers the end of the page", async () => {
