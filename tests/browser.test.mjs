@@ -235,13 +235,27 @@ test("the journey moves by button, timeline, keyboard and swipe, and marks where
   for (const size of [screens.small, screens.phone, screens.computer]) {
     const page = await open("journey.html", size);
     const chapters = page.locator(".chapter");
-    const showing = (n) =>
-      page.waitForFunction((i) => {
+    // Waits for the scrolling to end too, so that the next click never aims at a moving button.
+    const showing = async (n) => {
+      const arrived = page.waitForFunction((i) => {
         const box = document.querySelectorAll(".chapter")[i].getBoundingClientRect();
         const now = document.querySelector(".timeline [aria-current=step]");
-        return Math.abs(box.left) < 2 && box.top < innerHeight / 2 && box.bottom > innerHeight / 3
+        const place = `${box.left} ${box.top}`;
+        const still = window.lastPlace === place;
+        window.lastPlace = place;
+        return still && Math.abs(box.left) < 2 && box.top < innerHeight / 2 && box.bottom > innerHeight / 3
           && [...document.querySelectorAll(".timeline a")].indexOf(now) === i;
-      }, n);
+      }, n, { polling: 100, timeout: 10_000 });
+      await arrived.catch(async () => {
+        const state = await page.evaluate(() => ({
+          address: location.hash,
+          slide: document.querySelector(".slides").scrollLeft / innerWidth,
+          tops: [...document.querySelectorAll(".chapter")].map((e) => Math.round(e.getBoundingClientRect().top))[0],
+          marked: document.querySelector(".timeline [aria-current=step]")?.textContent,
+        }));
+        assert.fail(`chapter ${n + 1} never settled at ${size}: ${JSON.stringify(state)}`);
+      });
+    };
     const labels = await page.locator(".timeline b").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.right]));
     labels.forEach(([left, right], i) => {
       assert.ok(left >= 0 && right <= size[0], `label ${i} is cut at ${size}`);
