@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs every automated check, then lists what still needs the owner's confirmation.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+node --test
+echo "Details still marked \"To confirm\", by page:"
+grep -c 'class="pending"' site/*.html || true
+echo "All checks passed."

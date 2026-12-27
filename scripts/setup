@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Installs the two test tools at locked versions. The site itself needs nothing.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+npm ci --no-audit --no-fund
