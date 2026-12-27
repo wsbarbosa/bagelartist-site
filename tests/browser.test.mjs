@@ -63,7 +63,7 @@ for (const [name, size] of Object.entries(screens)) {
 test("a customer on a phone reaches every page from the bar at the bottom, Order and the footer", async () => {
   const page = await open("");
   const bar = page.getByRole("navigation", { name: "Main" });
-  for (const [link, heading] of [["Menu", "Menu"], ["Locations", "Locations and hours"]]) {
+  for (const [link, heading] of [["Menu", "Menu"], ["Locations", "Locations and hours"], ["Home", /Freshly Crafted/]]) {
     const box = await bar.getByRole("link", { name: link, exact: true }).boundingBox();
     assert.ok(box.height >= 44 && box.y > 700 && box.y + box.height <= 844, `${link} must be in the bar`);
     await bar.getByRole("link", { name: link, exact: true }).click();
@@ -96,6 +96,8 @@ test("the bar at the bottom of a phone covers neither the first buttons nor the 
         assert.ok(box.y + box.height <= bar.y, `${name} is under the bar`);
       }
     }
+    const inner = await page.locator(".top > nav ul").evaluate((e) => e.scrollWidth - e.clientWidth);
+    assert.ok(inner <= 0, "the links are wider than the bar");
     const links = await page.locator(".top > nav a").evaluateAll((els) =>
       els.map((e) => [e.getBoundingClientRect().left, e.getBoundingClientRect().right, e.scrollWidth - e.clientWidth]));
     links.forEach(([left, , cut], i) => assert.ok(cut <= 0 && (!i || left >= links[i - 1][1] - 0.5), "links overlap"));

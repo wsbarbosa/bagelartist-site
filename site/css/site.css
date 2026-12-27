@@ -313,6 +313,7 @@ footer :focus-visible, .story :focus-visible { outline-color: var(--butter); }
   .scenic .lead { max-width: 22em; }
   .scenic .note { display: block; bottom: 1rem; padding: 0.7rem 1.3rem; border-radius: 1rem; background: var(--paper); }
   .top > nav { margin-left: auto; margin-right: 1rem; }
+  .top > nav .home { display: none; } /* the logo leads home */
   .cards { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
   .module summary { grid-template-columns: 11rem 1fr 3.25rem; gap: 0 2rem; padding: 1.1rem 2rem 1.1rem 1.1rem; }
   .module .tease { font-size: 1.1rem; }
@@ -350,15 +351,17 @@ footer :focus-visible, .story :focus-visible { outline-color: var(--butter); }
 @media (max-width: 49.99rem) {
   html { scroll-padding-bottom: 6rem; }
   .top > nav { position: fixed; z-index: 5; inset: auto 0.75rem max(0.75rem, env(safe-area-inset-bottom, 0px)); padding: 0.3rem; border: 3px solid var(--espresso); border-radius: 99px; background: var(--paper); }
-  .top > nav ul { justify-content: space-between; }
-  .top > nav li { flex: 1; }
-  .top > nav a { display: flex; justify-content: center; }
+  .top > nav ul { gap: 0; }
+  .top > nav li { flex: 1 0 auto; }
+  .top > nav a { display: flex; justify-content: center; padding-inline: clamp(0.35rem, 2.6vw, 1.1rem); }
   .scenic { --photo: clamp(9rem, 25svh, 24rem); }
   footer { padding-bottom: 8rem; }
 }
 @media (max-width: 23rem) {
   .logo img { width: 104px; }
   .top .button { padding-inline: 0.8rem; font-size: 0.95rem; }
+  .top > nav { inset-inline: 0.5rem; }
+  .top > nav a { padding-inline: clamp(0.3rem, 1.9vw, 0.5rem); font-size: 0.9rem; }
 }
 @media (max-width: 49.99rem) {
   .art > .draw, .art > .photo { max-width: 13rem; }
